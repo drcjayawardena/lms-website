@@ -237,6 +237,29 @@
     return () => { gone = true; if (stop) stop(); };
   }
 
+  /* ---------- 5. MCQ Quest (a unit's MCQs as a game) ----------
+     Questions live in js/mcq-<key>.js: LMS_MCQ[key] = { names: [...units], q: { 1: [[q, right, wrong, wrong, wrong], ...] } }.
+     Grade 11 Entrepreneurship Studies uses key "ent-11". The game style changes from unit to unit. */
+  function mcqQuest(box, item, api) {
+    const key = item.mcq || "ent-11";
+    let stop = null, gone = false;
+    const go = () => {
+      const d = (window.LMS_MCQ || {})[key]; const l = Number(item.lesson);
+      if (!d || !d.q[l]) { box.innerHTML = '<p class="note">This quiz is coming soon.</p>'; return; }
+      const bank = {}; bank[l] = d.q[l];
+      stop = questGame(box, api, { bank, lessons: d.names, heading: "Unit " + l + " MCQ Quiz", unit: "units", si: false, offset: 0, secs: 25 });
+      const b = box.querySelector('.mq-pick[data-l="' + l + '"]'); if (b) b.click();
+    };
+    if ((window.LMS_MCQ || {})[key]) go();
+    else {
+      box.innerHTML = '<p class="note">Loading...</p>';
+      const sc = document.createElement("script"); sc.src = "js/mcq-" + key.replace("-", "") + ".js";
+      sc.onload = () => { if (!gone) go(); }; sc.onerror = () => { box.innerHTML = '<p class="note">Could not load the quiz.</p>'; };
+      document.head.appendChild(sc);
+    }
+    return () => { gone = true; if (stop) stop(); };
+  }
+
   function questGame(box, api, cfg) {
     const bank = cfg.bank, lessons = cfg.lessons, si = cfg.si, L = QT[si ? "si" : "en"];
     const MODES = BASE_MODES.map((m, k) => Object.assign({}, m, { name: L.modes[k] }));
@@ -422,6 +445,7 @@
     "balloon-sums": balloonSums,
     "word-match": wordMatch,
     "maths-quest": mathsQuest,
-    "subject-quest": subjectQuest
+    "subject-quest": subjectQuest,
+    "mcq-quest": mcqQuest
   };
 })();

@@ -406,7 +406,7 @@
     crumbs([{ label: "Map", hash: base() }, { label: "Grade " + g, hash: base() + "-g" + g }, { label: name }]);
     const items = itemsFor(g, s.en);
     $("sheetBody").innerHTML = heroHtml(g, '<p class="hero-subject' + siClass(name) + '">' + esc(name) + "</p>") +
-      '<div class="places' + (isG1(g) ? " g1-places" : "") + '">' + typesFor(g).map((t) => {
+      '<div class="places' + (isG1(g) ? " g1-places" : "") + '">' + typesFor(g).concat(!isG1(g) && items.some((r) => r.type === "worksheets") ? [typeInfo("worksheets")] : []).map((t) => {
         const n = items.filter((r) => r.type === t.id).length;
         return '<a class="place c-' + t.colour + (n ? "" : " none") + '" href="#' + base() + "-g" + g + "-s" + sIdx + "-" + t.id + '">' +
           '<span class="count">' + n + "</span>" + ICONS[t.id] +
@@ -453,7 +453,7 @@
             '<span class="lesson-no">' + (i + 1) + "</span>" +
             '<span class="lesson-name' + siClass(ln) + '">' + esc(ln) + "</span>" +
             '<span class="lesson-count">' + (mine.length ? mine.length : (isSi() ? "ළඟදීම" : "Soon")) + "</span></summary>" +
-            (mine.length ? '<div class="list">' + mine.map(resourceCard).join("") + "</div>"
+            (mine.length ? paperGrid(mine)
               : '<p class="lesson-empty">' + (isSi() ? "මෙම පාඩමට තවම කිසිවක් නැත." : "Nothing for this lesson yet. Check back soon!") + "</p>") +
             "</details>";
         }).join("") + "</div>";
@@ -505,7 +505,7 @@
   // Model papers that come with an answer sheet: one small card with two buttons
   function paperGrid(list) {
     const pairs = list.filter((r) => r.answers), rest = list.filter((r) => !r.answers);
-    const A = isSi() ? ["ප්‍රශ්න පත්‍රය", "පිළිතුරු"] : ["Paper", "Answers"];
+    const A = isSi() ? ["ප්‍රශ්න පත්‍රය", "පිළිතුරු"] : [pairs.some((r) => r.type === "worksheets") ? "Worksheet" : "Paper", "Answers"];
     return (pairs.length ? '<div class="mp-grid">' + pairs.map((r, i) =>
       '<div class="mp-card c-' + ["sky", "mint", "butter", "rose", "lilac"][i % 5] + '">' +
         '<span class="mp-name' + siClass(r.title) + '">' + (progress.opened.includes(r.id) ? TICK : "") + esc(r.title) + "</span>" +
