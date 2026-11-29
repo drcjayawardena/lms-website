@@ -103,8 +103,9 @@ window.LMS_LESSONS = {
         ]
       },
       7: {
+        // Grade 7 lesson list given by Ravi (old syllabus, main topics)
         "Mathematics": [
-          "Symmetry",
+          "Bilateral Symmetry",
           "Sets",
           "Operations on Whole Numbers",
           "Factors and Multiples",
@@ -127,12 +128,12 @@ window.LMS_LESSONS = {
           "Ratios",
           "Percentages",
           "Cartesian Plane",
-          "Construction of Rectilinear Plane Figures",
+          "Construction of Plane Figures",
           "Solids",
           "Data Representation and Interpretation",
           "Scale Diagrams",
           "Tessellation",
-          "Likelihood of an Event Occurring"
+          "Likelihood of an Event"
         ],
         "Science": [
           "Plant Diversity",
@@ -156,45 +157,17 @@ window.LMS_LESSONS = {
           "Sources of Energy"
         ],
         "English": [
-          "What You See",
-          "Friends Indeed",
-          "Pleasure",
-          "A Busy Day",
-          "Once Upon a Time",
-          "Better Safe Than Sorry",
-          "Around the Country",
-          "Wonders Around Us",
-          "Our Beautiful World",
-          "Future"
-        ],
-        "Civic Education": [
-          "Our Family",
-          "Our Society",
-          "Our Culture"
-        ],
-        "Geography": [
-          "The Planet Earth We Live",
-          "Identity of Sri Lanka",
-          "The Landscape of Sri Lanka",
-          "Natural Hazards and Disasters",
-          "Using Maps"
-        ],
-        "Health & Physical Education": [
-          "Let us build a healthy family environment",
-          "Let us experience love and protection",
-          "Let us engage in folk games",
-          "Let us play volleyball",
-          "Let us play netball",
-          "Let us play football",
-          "Let us learn correct posture",
-          "Let us train for athletics",
-          "Let us develop healthy eating habits",
-          "Let us discover our body",
-          "Let us balance our emotions",
-          "Let us respect the rules, regulations and ethics in sports",
-          "Let us develop our physical fitness",
-          "Let us get ready for adolescence",
-          "Let us prevent non-communicable diseases"
+          "Listening",
+          "Speaking",
+          "Reading",
+          "Writing",
+          "Grammar",
+          "Vocabulary",
+          "Pronunciation",
+          "Sentence Construction",
+          "Comprehension",
+          "Creative Writing",
+          "Literature"
         ],
         "History": [
           "Lifestyle of Our Ancestors",
@@ -203,14 +176,49 @@ window.LMS_LESSONS = {
           "Ruling Centres of Later Periods",
           "Ancient Civilizations of the World"
         ],
+        "Geography": [
+          "The Planet We Live On",
+          "The Identity of Sri Lanka",
+          "Landscape of Sri Lanka",
+          "Natural Hazards and Disasters",
+          "Use of Maps"
+        ],
+        "Civic Education": [
+          "Our Family",
+          "Our Society",
+          "Our Culture"
+        ],
         "ICT": [
-          "Central Processing Unit",
-          "Operating System",
-          "Security of Computer System",
+          "Organization of the Computer",
+          "Central Processing Unit (CPU)",
+          "Evolution of Computers",
+          "Operating Systems",
+          "Computer Storage Devices",
+          "File and Folder Management",
+          "Computer System Security",
           "Word Processing",
-          "Programme Development",
+          "Program Development",
           "Presentation Software",
-          "Using Internet for Information and Communication"
+          "Internet for Information and Communication"
+        ],
+        "Health & Physical Education": [
+          "Personal Hygiene",
+          "Nutrition and Balanced Diet",
+          "Human Growth and Development",
+          "Physical Fitness",
+          "Exercise and Physical Activities",
+          "Posture and Body Movements",
+          "Safety and First Aid",
+          "Minor Games",
+          "Sports and Athletics",
+          "Mental and Social Health"
+        ],
+        "Practical & Technical Skills": [
+          "Basic Technical Skills",
+          "Tools and Equipment",
+          "Materials and Their Uses",
+          "Practical Activities",
+          "Creative Problem Solving"
         ]
       },
       8: {
