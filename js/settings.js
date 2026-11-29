@@ -157,7 +157,8 @@ window.LMS_SETTINGS = {
           ["Tamil", "දෙමළ"],
           ["Art", "චිත්‍ර"],
           ["Music", "සංගීතය"],
-          ["Dance", "නර්තනය"]
+          ["Dance", "නර්තනය"],
+          ["Entrepreneurship Studies", "ව්‍යවසායකත්ව අධ්‍යයනය"]
         ]}
       ]
     },
