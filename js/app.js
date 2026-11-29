@@ -558,7 +558,6 @@
       if (state.type && location.hash !== "#search") renderList(state.grade, state.subject, state.type);
       else if (location.hash === "#search") renderSearch();
     }
-    renderNewest();
   }
 
   // If the PDF is not uploaded yet, say so instead of opening an error page
@@ -661,7 +660,7 @@
       store.remove("lms-admin-content");
       content = window.LMS_CONTENT || [];
       $("previewBanner").hidden = true;
-      renderIslandCounts(); renderNewest(); onRoute();
+      renderIslandCounts(); onRoute();
     });
 
     window.addEventListener("hashchange", onRoute);
