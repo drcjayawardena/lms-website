@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>Isles Admin</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Lexend:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- ============ SIGN IN (front end only) ============ -->
+<section class="login" id="login">
+  <form class="login-card" id="loginForm">
+    <h1>Admin sign in</h1>
+    <p class="muted">Manage papers, tutes, notes, videos and games.</p>
+    <label for="loginEmail">Email</label>
+    <input id="loginEmail" type="email" required autocomplete="username">
+    <label for="loginPass">Password</label>
+    <input id="loginPass" type="password" required autocomplete="current-password">
+    <button class="btn btn-primary" type="submit">Sign in</button>
+    <p class="hint">Demo only: any email and password opens the panel. A real sign-in needs a back end (for example Firebase), which comes after the front end.</p>
+  </form>
+</section>
+
+<!-- ============ ADMIN APP ============ -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="side-brand">
+      <strong id="siteName">Sandu Learning Isles</strong>
+      <span>Admin</span>
+    </div>
+    <nav class="side-nav" id="sideNav">
+      <button type="button" data-view="overview" aria-current="page">Overview</button>
+      <button type="button" data-view="content">All content</button>
+      <button type="button" data-view="edit">Add new</button>
+      <button type="button" data-view="publish">Publish changes <span class="dot" id="unsavedDot" hidden></span></button>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html" class="btn btn-small">View student site</a>
+      <button class="btn btn-small" type="button" id="signOut">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- Overview -->
+    <section class="view" id="view-overview">
+      <header class="view-head">
+        <div><h1>Hello, <span id="ownerFirst">Sandali</span></h1><p class="muted">Here is what is on the islands right now.</p></div>
+        <button class="btn btn-primary" type="button" data-go="edit">+ Add new</button>
+      </header>
+      <div class="tiles" id="typeTiles"></div>
+      <div class="panels">
+        <div class="panel">
+          <h2>Items per grade</h2>
+          <div class="bars" id="gradeBars"></div>
+        </div>
+        <div class="panel">
+          <h2>Mediums and syllabuses</h2>
+          <div id="splits"></div>
+          <h2 class="mt">Latest added</h2>
+          <ul class="recent" id="recent"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content list -->
+    <section class="view" id="view-content" hidden>
+      <header class="view-head">
+        <div><h1>All content</h1><p class="muted" id="contentCount"></p></div>
+        <button class="btn btn-primary" type="button" data-go="edit">+ Add new</button>
+      </header>
+      <div class="filterbar">
+        <input id="fSearch" type="search" placeholder="Search titles and subjects" aria-label="Search">
+        <select id="fGrade" aria-label="Grade"></select>
+        <select id="fType" aria-label="Type"></select>
+        <select id="fMedium" aria-label="Medium"></select>
+        <select id="fSyllabus" aria-label="Syllabus"></select>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Title</th><th>Type</th><th>Grade</th><th>Medium</th><th>Syllabus</th><th>Subject</th><th><span class="sr">Actions</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Add / edit form -->
+    <section class="view" id="view-edit" hidden>
+      <header class="view-head">
+        <div><h1 id="formTitle">Add new</h1><p class="muted">Fill in the details. It appears on the student site in this browser straight away.</p></div>
+      </header>
+      <form class="form" id="itemForm" novalidate>
+        <div class="field wide">
+          <label for="iTitle">Title</label>
+          <input id="iTitle" required placeholder="e.g. Scholarship exam paper 2025">
+        </div>
+        <div class="field">
+          <label for="iSyllabus">Syllabus</label>
+          <select id="iSyllabus" required></select>
+        </div>
+        <div class="field">
+          <label for="iMedium">Medium</label>
+          <select id="iMedium" required></select>
+          <p class="hint" id="mediumHint" hidden>Cambridge and Edexcel are English medium only.</p>
+        </div>
+        <div class="field">
+          <label for="iGrade">Grade</label>
+          <select id="iGrade" required></select>
+        </div>
+        <div class="field">
+          <label for="iSubject">Subject</label>
+          <select id="iSubject" required></select>
+          <p class="hint">Subjects for each grade are listed in js/settings.js.</p>
+        </div>
+        <div class="field">
+          <label for="iType">Type</label>
+          <select id="iType" required></select>
+        </div>
+        <div class="field">
+          <label for="iYear">Year (optional)</label>
+          <input id="iYear" type="number" min="1990" max="2100" placeholder="2025">
+        </div>
+
+        <!-- Shown for papers, tutes, notes, short notes -->
+        <div class="field wide" id="fileField">
+          <label for="iFile">PDF file</label>
+          <div class="upload" id="dropZone">
+            <input id="iFileInput" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,image/*">
+            <span>Drop a file here or <u>choose one</u></span>
+          </div>
+          <input id="iFile" placeholder="files/Local/Sinhala Medium/Grade 5/Mathematics/Past Papers/2025.pdf" aria-label="File path">
+          <p class="hint" id="fileHint">After publishing, copy the file into this folder on your website.</p>
+        </div>
+
+        <!-- Shown for videos -->
+        <div class="field wide" id="videoField" hidden>
+          <label class="check"><input id="iIsPlaylist" type="checkbox"> This is a lesson playlist (many videos)</label>
+          <label for="iVideo" id="videoLabel">YouTube link or video file</label>
+          <input id="iVideo" placeholder="https://www.youtube.com/watch?v=...">
+          <p class="hint" id="videoHint">Leave it empty to show "coming soon".</p>
+        </div>
+
+        <!-- Shown for games -->
+        <div class="field" id="gameField" hidden>
+          <label for="iGame">Game</label>
+          <select id="iGame">
+            <option value="balloon-sums">Balloon Sums (maths)</option>
+            <option value="word-match">Word Match (English and Sinhala)</option>
+          </select>
+        </div>
+        <div class="field" id="levelField" hidden>
+          <label for="iLevel">Level</label>
+          <select id="iLevel">
+            <option value="1">1 · add up to 10</option>
+            <option value="2">2 · add up to 20</option>
+            <option value="3">3 · add and take away</option>
+            <option value="4">4 · times tables</option>
+          </select>
+        </div>
+
+        <div class="field wide">
+          <label for="iAbout">Short description</label>
+          <textarea id="iAbout" rows="2" placeholder="One sentence children will read"></textarea>
+        </div>
+
+        <p class="form-error" id="formError" hidden></p>
+        <div class="form-actions wide">
+          <button class="btn btn-primary" type="submit" id="saveBtn">Save</button>
+          <button class="btn" type="button" id="cancelEdit">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Publish -->
+    <section class="view" id="view-publish" hidden>
+      <header class="view-head">
+        <div><h1>Publish changes</h1><p class="muted">Your edits are saved in this browser only. To put them on the real website:</p></div>
+      </header>
+      <ol class="steps">
+        <li>Press <b>Copy content.js</b> (or <b>Download</b>).</li>
+        <li>Open the file <code>js/content.js</code> in your website folder, select everything, and paste.</li>
+        <li>Copy any new PDF files into the <code>files</code> folder, then upload the website as usual.</li>
+      </ol>
+      <div class="publish-actions">
+        <button class="btn btn-primary" type="button" id="copyExport">Copy content.js</button>
+        <button class="btn" type="button" id="downloadExport">Download</button>
+        <span class="reset-zone" id="resetZone">
+          <button class="btn" type="button" id="resetBtn">Undo all my changes</button>
+        </span>
+      </div>
+      <textarea class="export" id="exportBox" readonly aria-label="content.js file" spellcheck="false"></textarea>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/settings.js"></script>
+<script src="js/content.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

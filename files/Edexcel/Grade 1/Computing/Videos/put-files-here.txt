@@ -1,0 +1,1 @@
+Put lesson video files (.mp4) here. YouTube videos and playlists don't need a file: paste the link in content.js or the Admin panel.

@@ -1,0 +1,85 @@
+/* =====================================================================
+   THEME  —  colours and fonts shared by the student site and admin
+   ---------------------------------------------------------------------
+   Change a colour here and it changes everywhere.
+   Layout idea: a pastel sea with grade islands joined by a dotted route.
+   ===================================================================== */
+
+:root {
+  /* Pastels (islands, chips, cards) */
+  --mint:   #BFEBD6;
+  --rose:   #FFD1E3;
+  --sky:    #C9E6FF;
+  --butter: #FFF0B3;
+  --lilac:  #DCD3FF;
+  --peach:  #FFD8C7;
+
+  /* Page */
+  --sea:       #E4F2FB;   /* page background (the sea) */
+  --sea-deep:  #CFE6F5;   /* waves */
+  --paper:     #FFFCF7;   /* cards and panels */
+  --paper-2:   #F5F0E8;   /* sandy secondary surface */
+  --ink:       #2E3A59;   /* main text */
+  --ink-soft:  #5D6A8A;   /* secondary text */
+  --on-pastel: #2E3A59;   /* text on pastel colours, same in both themes */
+  --cream:     #FFFDF8;   /* light fill used inside icons, same in both themes */
+  --line:      #D8DEEA;
+  --accent:    #E9705A;   /* coral: stars, highlights */
+  --good:      #2F9E6E;
+  --bad:       #D0534A;
+  --shadow:    0 6px 0 rgba(46, 58, 89, .10), 0 14px 30px rgba(46, 58, 89, .10);
+
+  /* Fonts */
+  --font-display: "Grandstander", "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Lexend", "Noto Sans Sinhala", "Segoe UI", system-ui, sans-serif;
+  --font-si: "Noto Sans Sinhala", "Iskoola Pota", "Lexend", sans-serif;
+
+  --radius: 18px;
+}
+
+/* The site always uses the light pastel colours, even when the computer
+   is set to dark mode. (color-scheme below keeps form boxes light too.) */
+:root { color-scheme: only light; }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--sea);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+.si { font-family: var(--font-si); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+[hidden] { display: none !important; }
+
+/* Colour helpers: class="c-mint" etc. sets --c for a component */
+.c-mint   { --c: var(--mint); }
+.c-rose   { --c: var(--rose); }
+.c-sky    { --c: var(--sky); }
+.c-butter { --c: var(--butter); }
+.c-lilac  { --c: var(--lilac); }
+.c-peach  { --c: var(--peach); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45em;
+  border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+  padding: .6em 1.1em; border-radius: 999px; font-weight: 600; text-decoration: none;
+  box-shadow: 0 3px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-small { padding: .35em .8em; font-size: .9rem; box-shadow: 0 2px 0 var(--ink); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
