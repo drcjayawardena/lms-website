@@ -79,9 +79,13 @@
     return list;
   }
   // Sinhala medium shows Sinhala subject names. Everything else is English.
-  const subjectName = (s) => s.en; // the site shows English text only
+  // Sinhala medium shows Sinhala subject names. Everything else is English.
+  const subjectName = (s, p) => (p && p.medium === "si" ? s.si : s.en);
+  const isSi = () => !!(state.path && state.path.medium === "si");
+  const typeLabel = (t) => (isSi() && t.si ? t.si : t.label);
+  const isPlaylist = (r) => r.type === "videos" && "playlist" in r;
   const subjectNameByEn = (en, r) => {
-    return en;
+    if (r.medium !== "si") return en;
     const band = bandFor(r.syllabus, r.grade);
     const hit = band && band.subjects.find((s) => s[0] === en);
     return hit && hit[1] ? hit[1] : en;
@@ -157,8 +161,8 @@
   function questHtml() {
     const as = Array.from({ length: 9 }, (_, i) => '<span class="a-badge c-' + SUBJECT_COLOURS[i % SUBJECT_COLOURS.length] + '" style="--i:' + i + '">A</span>').join("");
     return '<section class="quest" aria-labelledby="questTitle"><div class="quest-pic">' + TROPHY + "</div>" +
-      '<div class="quest-text"><p class="quest-kicker">O/L Quest</p>' +
-      '<h2 id="questTitle">Let\'s make 9 As!</h2>' +
+      '<div class="quest-text"><h2 class="quest-title" id="questTitle">O/L QUEST</h2>' +
+      '<p class="quest-sub">Let\'s make 9 As!</p>' +
       "<p>Nine As. Zero panic. Maybe one tiny snack break. Grab a pencil, wake up your brain and let's go A-hunting!</p>" +
       '<div class="a-row" aria-label="Nine A grades">' + as + "</div>" +
       '<div class="quest-go"><a class="btn btn-primary" href="#local-si-g11">Start in Sinhala medium</a>' +
@@ -183,10 +187,12 @@
   function showMediumStep(syl) {
     const s = sylInfo(syl);
     setIntro("Which medium do you learn in?", "Step 2. " + s.label + " syllabus has two mediums.");
-    const glyph = { si: "SI", en: "EN" };
+    const glyph = { si: "අ", en: "Aa" };
     $("chooser").innerHTML = stepsBar(1, true) + '<div class="choices two">' + s.mediums.map((m) =>
       '<a class="choice medium c-' + (m === "si" ? "rose" : "sky") + '" href="#' + syl + "-" + m + '">' +
-      '<span class="glyph" aria-hidden="true">' + glyph[m] + "</span><b>" + esc(mediumLabel(m)) + "</b></a>").join("") +
+      '<span class="glyph" aria-hidden="true">' + glyph[m] + "</span>" + (m === "si"
+        ? '<b class="si">' + esc(S.mediums.find((x) => x.id === "si").siLabel || mediumLabel(m)) + "</b><small>Sinhala medium</small>"
+        : "<b>" + esc(mediumLabel(m)) + "</b>") + "</a>").join("") +
       '</div><p class="back-link"><a href="#start">‹ Pick a different syllabus</a></p>';
     showMap(false);
   }
@@ -367,12 +373,12 @@
     crumbs([{ label: "Map", hash: base() }, { label: "Grade " + g }]);
     const subjects = subjectsFor(state.path, g);
     $("sheetBody").innerHTML = heroHtml(g) +
-      '<h3 class="section-title">Choose a subject</h3>' +
+      (isSi() ? '<h3 class="section-title si">විෂයයක් තෝරන්න</h3>' : '<h3 class="section-title">Choose a subject</h3>') +
       '<div class="subjects">' + subjects.map((s, i) => {
         const n = itemsFor(g, s.en).length;
         const name = subjectName(s, state.path);
         return '<a class="subject c-' + SUBJECT_COLOURS[i % SUBJECT_COLOURS.length] + (n ? "" : " none") + '" href="#' + base() + "-g" + g + "-s" + i + '">' +
-          BOOKS + '<b class="' + siClass(name).trim() + '">' + esc(name) + "</b><small>" + (n ? n + " item" + (n > 1 ? "s" : "") : "Coming soon") + "</small></a>";
+          BOOKS + '<b class="' + siClass(name).trim() + '">' + esc(name) + "</b><small>" + (isSi() ? (n ? "අයිතම " + n : "ළඟදීම") : (n ? n + " item" + (n > 1 ? "s" : "") : "Coming soon")) + "</small></a>";
       }).join("") + "</div>";
     $("sheetBody").scrollTop = 0;
   }
@@ -388,7 +394,7 @@
         const n = items.filter((r) => r.type === t.id).length;
         return '<a class="place c-' + t.colour + (n ? "" : " none") + '" href="#' + base() + "-g" + g + "-s" + sIdx + "-" + t.id + '">' +
           '<span class="count">' + n + "</span>" + ICONS[t.id] +
-          "<b>" + esc(t.label) + "</b><small>" + esc(t.place) + "</small></a>";
+          (isSi() ? '<b class="si">' : "<b>") + esc(typeLabel(t)) + "</b><small>" + esc(isSi() ? t.label : t.place) + "</small></a>";
       }).join("") + "</div>";
     $("sheetBody").scrollTop = 0;
   }
@@ -399,12 +405,12 @@
     const name = subjectName(s, state.path);
     const info = typeInfo(t);
     crumbs([{ label: "Map", hash: base() }, { label: "Grade " + g, hash: base() + "-g" + g },
-      { label: name, hash: base() + "-g" + g + "-s" + sIdx }, { label: info.label }]);
+      { label: name, hash: base() + "-g" + g + "-s" + sIdx }, { label: typeLabel(info) }]);
     const items = itemsFor(g, s.en).filter((r) => r.type === t)
       .sort((a, b) => (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title));
     $("sheetBody").innerHTML =
       '<div class="list-head c-' + info.colour + '"><span class="res-icon" style="width:64px;height:64px">' + ICONS[t] + "</span><div>" +
-        '<h2 id="sheetTitle">' + esc(info.label) + '</h2><p><span class="' + siClass(name).trim() + '">' + esc(name) + "</span> · Grade " + g + " · " + esc(info.place) + "</p></div></div>" +
+        '<h2 id="sheetTitle"' + (isSi() ? ' class="si"' : "") + '>' + esc(typeLabel(info)) + '</h2><p><span class="' + siClass(name).trim() + '">' + esc(name) + "</span> · Grade " + g + " · " + esc(info.place) + "</p></div></div>" +
       (items.length ? '<div class="list">' + items.map(resourceCard).join("") + "</div>" : emptyState());
     bindCards($("sheetBody"));
     $("sheetBody").scrollTop = 0;
@@ -580,6 +586,13 @@
     if (o.photo) { $("founderPhoto").src = o.photo; document.querySelector(".footer-person img").src = o.photo; }
     $("founderPhoto").alt = o.name;
     $("founderEmailBtn").href = "mailto:" + o.email;
+    // WhatsApp: every .wa-link opens a chat with a friendly first message
+    const wa = String(o.whatsapp || "").replace(/\D/g, "");
+    document.querySelectorAll(".wa-link").forEach((a) => {
+      if (!wa) { a.hidden = true; return; }
+      a.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hi " + o.name.split(" ")[0] + "! I have a question about " + S.siteName + ".");
+    });
+    $("founderWaText").textContent = "WhatsApp " + o.name.split(" ")[0];
     $("founderEmailBtn").textContent = "Email " + o.name.split(" ")[0];
     $("year").textContent = new Date().getFullYear();
     $("starCount").textContent = progress.stars;

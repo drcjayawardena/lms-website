@@ -31,7 +31,8 @@ window.LMS_SETTINGS = {
     photo: "images/sandali-jayawardena.jpg",
     about: "Sandali builds and looks after Sandu Learning Isles, so every child can find past papers, notes, videos and games in one friendly place.",
     phone: "0762008384",
-    email: "sandalijayawardena@icloud.com"
+    email: "sandalijayawardena@icloud.com",
+    whatsapp: "94762008384"   // WhatsApp number with country code, no + or spaces
   },
 
   /* ---------- Grades = islands on the map ----------
@@ -53,17 +54,18 @@ window.LMS_SETTINGS = {
   /* ---------- Content types = places inside each subject ----------
      id is used in content.js (type: "papers" etc). Don't change ids. */
   types: [
-    { id: "papers", label: "Past Papers", place: "Paper Lighthouse", colour: "sky"    },
-    { id: "tutes",  label: "Tutes",       place: "Tute Treehouse",   colour: "mint"   },
-    { id: "notes",  label: "Notes",       place: "Notes Library",    colour: "lilac"  },
-    { id: "short",  label: "Short Notes", place: "Quick-Note Kites", colour: "butter" },
-    { id: "videos", label: "Videos",      place: "Movie Tent",       colour: "rose"   },
-    { id: "games",  label: "Games",       place: "Game Carnival",    colour: "peach"  }
+    { id: "papers", label: "Past Papers", si: "පසුගිය ප්‍රශ්න පත්‍ර", place: "Paper Lighthouse", colour: "sky"    },
+    { id: "tutes",  label: "Tutes",       si: "නිබන්ධන",            place: "Tute Treehouse",   colour: "mint"   },
+    { id: "notes",  label: "Notes",       si: "සටහන්",              place: "Notes Library",    colour: "lilac"  },
+    { id: "short",  label: "Short Notes", si: "කෙටි සටහන්",          place: "Quick-Note Kites", colour: "butter" },
+    { id: "videos", label: "Videos",      si: "වීඩියෝ",              place: "Movie Tent",       colour: "rose"   },
+    { id: "games",  label: "Games",       si: "ක්‍රීඩා",              place: "Game Carnival",    colour: "peach"  }
   ],
 
-  /* ---------- Mediums (only the Local syllabus has a Sinhala medium) ---------- */
+  /* ---------- Mediums (only the Local syllabus has a Sinhala medium) ----------
+     siLabel is shown on the Sinhala medium card.                           */
   mediums: [
-    { id: "si", label: "Sinhala medium" },
+    { id: "si", label: "Sinhala medium", siLabel: "සිංහල මාධ්‍යය" },
     { id: "en", label: "English medium" }
   ],
 
@@ -73,7 +75,10 @@ window.LMS_SETTINGS = {
        bands     groups of grades that share the same subjects.
          grades    first and last grade, e.g. [1, 2]
          level     the name shown under the grade, e.g. "Primary"
-         subjects  each subject is  ["Subject name"]  (English only)
+         subjects  each subject is  ["English name", "Sinhala name"]
+                   The Sinhala name is shown only in Sinhala medium.
+                   Everything else on the site is in English.
+                   Cambridge and Edexcel only need the English name.
 
      In content.js, write the subject with its ENGLISH name exactly as
      it is written here, e.g.  subject: "Mathematics"                   */
@@ -86,73 +91,73 @@ window.LMS_SETTINGS = {
       mediums: ["si", "en"],
       bands: [
         { grades: [1, 2], level: "Primary", subjects: [
-          ["Sinhala"],
-          ["Mathematics"],
-          ["Environment"],
-          ["English"],
-          ["Buddhism"],
-          ["Catholicism"],
-          ["Christianity"]
+          ["Sinhala", "සිංහල"],
+          ["Mathematics", "ගණිතය"],
+          ["Environment", "පරිසරය ආශ්‍රිත ක්‍රියාකාරකම්"],
+          ["English", "ඉංග්‍රීසි"],
+          ["Buddhism", "බුද්ධ ධර්මය"],
+          ["Catholicism", "කතෝලික ධර්මය"],
+          ["Christianity", "ක්‍රිස්තු ධර්මය"]
         ]},
         { grades: [3, 4], level: "Primary", subjects: [
-          ["Sinhala"],
-          ["Mathematics"],
-          ["Environment"],
-          ["English"],
-          ["Tamil"],
-          ["Buddhism"],
-          ["Catholicism"],
-          ["Christianity"]
+          ["Sinhala", "සිංහල"],
+          ["Mathematics", "ගණිතය"],
+          ["Environment", "පරිසරය ආශ්‍රිත ක්‍රියාකාරකම්"],
+          ["English", "ඉංග්‍රීසි"],
+          ["Tamil", "දෙමළ"],
+          ["Buddhism", "බුද්ධ ධර්මය"],
+          ["Catholicism", "කතෝලික ධර්මය"],
+          ["Christianity", "ක්‍රිස්තු ධර්මය"]
         ]},
         { grades: [5, 5], level: "Primary · Scholarship year", subjects: [
-          ["Scholarship"],
-          ["Sinhala"],
-          ["Mathematics"],
-          ["Environment"],
-          ["English"],
-          ["Tamil"],
-          ["Buddhism"],
-          ["Catholicism"],
-          ["Christianity"]
+          ["Scholarship", "ශිෂ්‍යත්ව විභාගය"],
+          ["Sinhala", "සිංහල"],
+          ["Mathematics", "ගණිතය"],
+          ["Environment", "පරිසරය ආශ්‍රිත ක්‍රියාකාරකම්"],
+          ["English", "ඉංග්‍රීසි"],
+          ["Tamil", "දෙමළ"],
+          ["Buddhism", "බුද්ධ ධර්මය"],
+          ["Catholicism", "කතෝලික ධර්මය"],
+          ["Christianity", "ක්‍රිස්තු ධර්මය"]
         ]},
         { grades: [6, 9], level: "Junior Secondary", subjects: [
-          ["Sinhala"],
-          ["English"],
-          ["Mathematics"],
-          ["Science"],
-          ["History"],
-          ["Geography"],
-          ["Civic Education"],
-          ["Health & Physical Education"],
-          ["ICT"],
-          ["Practical & Technical Skills"],
-          ["Tamil"],
-          ["Art"],
-          ["Music"],
-          ["Dance"],
-          ["Buddhism"],
-          ["Catholicism"],
-          ["Christianity"]
+          ["Sinhala", "සිංහල"],
+          ["English", "ඉංග්‍රීසි"],
+          ["Mathematics", "ගණිතය"],
+          ["Science", "විද්‍යාව"],
+          ["History", "ඉතිහාසය"],
+          ["Geography", "භූගෝල විද්‍යාව"],
+          ["Civic Education", "පුරවැසි අධ්‍යාපනය"],
+          ["Health & Physical Education", "සෞඛ්‍ය හා ශාරීරික අධ්‍යාපනය"],
+          ["ICT", "තොරතුරු හා සන්නිවේදන තාක්ෂණය"],
+          ["Practical & Technical Skills", "ප්‍රායෝගික හා තාක්ෂණික කුසලතා"],
+          ["Tamil", "දෙමළ"],
+          ["Art", "චිත්‍ර"],
+          ["Music", "සංගීතය"],
+          ["Dance", "නර්තනය"],
+          ["Buddhism", "බුද්ධ ධර්මය"],
+          ["Catholicism", "කතෝලික ධර්මය"],
+          ["Christianity", "ක්‍රිස්තු ධර්මය"]
         ]},
         { grades: [10, 11], level: "G.C.E. O/L", subjects: [
-          ["Sinhala"],
-          ["English"],
-          ["Mathematics"],
-          ["Science"],
-          ["History"],
-          ["Buddhism"],
-          ["Catholicism"],
-          ["Christianity"],
-          ["Business & Accounting Studies"],
-          ["Geography"],
-          ["Civic Education"],
-          ["ICT"],
-          ["Health & Physical Education"],
-          ["Agriculture & Food Technology"],
-          ["Tamil"],
-          ["Art"],
-          ["Music"],
-          ["Dance"]
+          ["Sinhala", "සිංහල"],
+          ["English", "ඉංග්‍රීසි"],
+          ["Mathematics", "ගණිතය"],
+          ["Science", "විද්‍යාව"],
+          ["History", "ඉතිහාසය"],
+          ["Buddhism", "බුද්ධ ධර්මය"],
+          ["Catholicism", "කතෝලික ධර්මය"],
+          ["Christianity", "ක්‍රිස්තු ධර්මය"],
+          ["Business & Accounting Studies", "ව්‍යාපාර හා ගිණුම්කරණ අධ්‍යයනය"],
+          ["Geography", "භූගෝල විද්‍යාව"],
+          ["Civic Education", "පුරවැසි අධ්‍යාපනය"],
+          ["ICT", "තොරතුරු හා සන්නිවේදන තාක්ෂණය"],
+          ["Health & Physical Education", "සෞඛ්‍ය හා ශාරීරික අධ්‍යාපනය"],
+          ["Agriculture & Food Technology", "කෘෂිකර්මය හා ආහාර තාක්ෂණය"],
+          ["Tamil", "දෙමළ"],
+          ["Art", "චිත්‍ර"],
+          ["Music", "සංගීතය"],
+          ["Dance", "නර්තනය"]
         ]}
       ]
     },

@@ -499,3 +499,30 @@ body::before { /* paints the phone status-bar strip */
   .choices:not(.two) { grid-template-columns: repeat(3, 1fr); }
   .choice b { font-size: clamp(1.5rem, 3vw, 2rem); }
 }
+
+/* ---------- O/L Quest: big title ---------- */
+.quest .quest-title {
+  font-size: clamp(2.8rem, 9vw, 5.2rem); line-height: .95; margin: 0; letter-spacing: .02em;
+  color: var(--accent); -webkit-text-stroke: 2px var(--on-pastel); paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--on-pastel);
+}
+.quest-sub { margin: 8px 0 8px !important; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.1; }
+
+/* ---------- WhatsApp ---------- */
+.btn-wa { background: #25D366; color: #08361C; border-color: #0B5C2E; box-shadow: 0 2px 0 #0B5C2E; }
+.btn-wa svg, .footer-contact svg { width: 18px; height: 18px; flex: none; }
+.wa-float {
+  position: fixed; z-index: 35; display: grid; place-items: center;
+  right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: 58px; height: 58px; border-radius: 50%; background: #25D366; color: #fff;
+  border: 3px solid #fff; box-shadow: 0 6px 18px rgba(11, 92, 46, .35); text-decoration: none;
+  animation: wa-pop 2.6s ease-in-out infinite;
+}
+.wa-float svg { width: 30px; height: 30px; }
+.wa-tip {
+  position: absolute; right: 68px; white-space: nowrap; background: var(--ink); color: var(--paper);
+  font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.wa-float:hover .wa-tip, .wa-float:focus-visible .wa-tip { opacity: 1; }
+@keyframes wa-pop { 0%, 85%, 100% { transform: scale(1); } 92% { transform: scale(1.12) rotate(-8deg); } }
+@media (max-width: 640px) { .wa-float { width: 52px; height: 52px; } .wa-float svg { width: 26px; height: 26px; } .footer-bottom { padding-bottom: 80px; } }
