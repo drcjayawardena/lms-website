@@ -21,10 +21,15 @@ window.LMS_SETTINGS = {
   siteName: "Sandu Learning Isles",
   tagline: "Pick an island, explore, collect stars!",
 
-  /* ---------- Footer: owner details ---------- */
+  /* ---------- Co-founder and footer details ----------
+     photo: the picture file in the images folder.
+     about: one or two sentences shown next to the photo.            */
   owner: {
     name: "Sandali Jayawardena",
+    role: "Co-founder",
     qualification: "BSc (Hons) IT",
+    photo: "images/sandali-jayawardena.jpg",
+    about: "Sandali builds and looks after Sandu Learning Isles, so every child can find past papers, notes, videos and games in one friendly place.",
     phone: "0762008384",
     email: "sandalijayawardena@icloud.com"
   },

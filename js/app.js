@@ -90,48 +90,63 @@
   const siClass = (text) => (isSinhala(text) ? " si" : "");
 
   /* ---------- 3. Icons ---------- */
-  const K = 'stroke="var(--on-pastel)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  // Cute "kawaii" pictures drawn in code. FACE() adds eyes, rosy cheeks and a smile.
+  const K = 'stroke="var(--on-pastel)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
+  function FACE(x, y, s, gap) {
+    s = s || 1; gap = (gap || 5.5) * s;
+    const eye = (ex) => '<ellipse cx="' + ex + '" cy="' + y + '" rx="' + 2.3 * s + '" ry="' + 2.7 * s + '" fill="var(--on-pastel)"/>' +
+      '<circle cx="' + (ex + .8 * s) + '" cy="' + (y - 1 * s) + '" r="' + .85 * s + '" fill="#fff"/>';
+    const cheek = (cx) => '<ellipse cx="' + cx + '" cy="' + (y + 4 * s) + '" rx="' + 2.8 * s + '" ry="' + 1.7 * s + '" fill="#FF8FAB" opacity=".75"/>';
+    return eye(x - gap) + eye(x + gap) + cheek(x - gap - 3 * s) + cheek(x + gap + 3 * s) +
+      '<path d="M' + (x - 2.6 * s) + " " + (y + 3.2 * s) + "q" + 2.6 * s + " " + 2.8 * s + " " + 5.2 * s + ' 0" fill="none" stroke="var(--on-pastel)" stroke-width="' + 1.9 * s + '" stroke-linecap="round"/>';
+  }
+  const SPARK = (x, y, r, fill) => '<path d="M' + x + " " + (y - r) + "q" + r * .25 + " " + r * .75 + " " + r + " " + r + "q" + (-r * .75) + " " + r * .25 + " " + (-r) + " " + r +
+    "q" + (-r * .25) + " " + (-r * .75) + " " + (-r) + " " + (-r) + "q" + r * .75 + " " + (-r * .25) + " " + r + " " + (-r) + 'z" fill="' + fill + '"/>';
   const ICONS = {
-    papers: // lighthouse
-      '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18l13 5M56 18l-13 5" ' + K + '/>' +
-      '<path d="M25 26h14l4 30H21z" fill="var(--cream)" ' + K + '/><path d="M24 36h16M22.6 46h18.8" stroke="var(--accent)" stroke-width="5"/>' +
-      '<path d="M25 26h14l4 30H21z" fill="none" ' + K + '/><rect x="24" y="14" width="16" height="12" rx="2" fill="var(--butter)" ' + K + '/>' +
-      '<path d="M22 14h20L32 6z" fill="var(--accent)" ' + K + '/><path d="M14 57h36" ' + K + '/></svg>',
-    tutes: // treehouse
-      '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M29 38h6v19h-6z" fill="var(--peach)" ' + K + '/>' +
-      '<circle cx="32" cy="24" r="18" fill="var(--mint)" ' + K + '/><path d="M22 26h20v12H22z" fill="var(--cream)" ' + K + '/>' +
-      '<path d="M19 27l13-10 13 10" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<rect x="29" y="30" width="6" height="8" fill="var(--sky)" ' + K + '/><path d="M18 57h28" ' + K + '/></svg>',
-    notes: // open book
-      '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 16c-6-4-14-5-22-4v38c8-1 16 0 22 4 6-4 14-5 22-4V12c-8-1-16 0-22 4z" fill="var(--cream)" ' + K + '/>' +
-      '<path d="M32 16v38" ' + K + '/><path d="M16 22h10M16 30h10M16 38h8M38 22h10M38 30h10M38 38h6" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/></svg>',
-    short: // kite
-      '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M30 4l18 18-14 20L14 24z" fill="var(--rose)" ' + K + '/>' +
-      '<path d="M30 4l4 38M14 24l34-2" ' + K + '/><path d="M34 42c-2 6 4 8 2 14" fill="none" ' + K + '/>' +
-      '<path d="M33 49l-5 2M37 54l-5 2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>',
-    videos: // movie tent
-      '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8L6 54h52z" fill="var(--cream)" ' + K + '/>' +
-      '<path d="M32 8l-8 46M32 8l8 46" stroke="var(--accent)" stroke-width="3"/><path d="M32 8L6 54h52z" fill="none" ' + K + '/>' +
-      '<circle cx="32" cy="38" r="9" fill="var(--butter)" ' + K + '/><path d="M29.5 34v8l6.5-4z" fill="var(--on-pastel)"/><path d="M32 8V3" ' + K + '/></svg>',
-    games: // ferris wheel
-      '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 30L20 58M32 30l12 28M16 58h32" ' + K + '/>' +
-      '<circle cx="32" cy="28" r="20" fill="var(--cream)" ' + K + '/><path d="M32 8v40M12 28h40M18 14l28 28M46 14L18 42" stroke="var(--on-pastel)" stroke-width="2"/>' +
-      '<circle cx="32" cy="8" r="4" fill="var(--rose)" ' + K + '/><circle cx="52" cy="28" r="4" fill="var(--sky)" ' + K + '/>' +
-      '<circle cx="12" cy="28" r="4" fill="var(--mint)" ' + K + '/><circle cx="32" cy="48" r="4" fill="var(--butter)" ' + K + '/><circle cx="32" cy="28" r="3" fill="var(--accent)"/></svg>'
+    papers: // smiling exam paper with a gold star
+      '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="7" width="38" height="48" rx="9" fill="var(--cream)" ' + K + '/>' +
+      '<path d="M21 17h22M21 23h14" stroke="var(--sky)" stroke-width="3.2" stroke-linecap="round"/>' + FACE(32, 35, 1) +
+      '<path d="M49 41l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="var(--butter)" ' + K + '/>' + SPARK(10, 50, 4, "var(--accent)") + "</svg>",
+    tutes: // happy pencil
+      '<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(28 32 32)"><rect x="21" y="2" width="22" height="11" rx="5.5" fill="var(--rose)" ' + K + '/>' +
+      '<rect x="21" y="11" width="22" height="6" fill="var(--lilac)" ' + K + '/><rect x="21" y="17" width="22" height="28" fill="var(--butter)" ' + K + '/>' +
+      '<path d="M21 45h22L32 61z" fill="var(--peach)" ' + K + '/><path d="M28.5 55.5L32 61l3.5-5.5z" fill="var(--on-pastel)"/>' + FACE(32, 29, .9, 5) + "</g>" +
+      SPARK(54, 10, 4.5, "var(--accent)") + SPARK(9, 52, 3.5, "var(--sky)") + "</svg>",
+    notes: // smiling open book
+      '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 17c-7-5-15-6-23-5v36c8-1 16 0 23 5 7-5 15-6 23-5V12c-8-1-16 0-23 5z" fill="var(--cream)" ' + K + '/>' +
+      '<path d="M32 17v36" ' + K + '/><path d="M14 20c4-.4 8 0 12 1.6M38 21.6c4-1.6 8-2 12-1.6" stroke="var(--lilac)" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+      FACE(32, 33, 1, 9) + '<path d="M44 4l1.4 3.6L49 9l-3.6 1.4L44 14l-1.4-3.6L39 9l3.6-1.4z" fill="var(--butter)" ' + K + '/></svg>',
+    short: // smiling kite with bows
+      '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l19 20-19 22-19-22z" fill="var(--rose)" ' + K + '/>' +
+      '<path d="M32 3v42M13 23h38" stroke="var(--on-pastel)" stroke-width="1.6" opacity=".35"/>' + FACE(32, 22, .95) +
+      '<path d="M32 45c-4 5 4 7 0 12" fill="none" ' + K + '/>' +
+      '<path d="M32 50l-6-3v6zM32 50l6-3v6z" fill="var(--butter)" ' + K + '/><path d="M31 59l-5-2.5v5zM31 59l5-2.5v5z" fill="var(--sky)" ' + K + '/></svg>',
+    videos: // happy little TV
+      '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 6l9 9 9-9" fill="none" ' + K + '/><circle cx="23" cy="6" r="3" fill="var(--accent)" ' + K + '/><circle cx="41" cy="6" r="3" fill="var(--butter)" ' + K + '/>' +
+      '<rect x="7" y="15" width="50" height="38" rx="12" fill="var(--sky)" ' + K + '/><rect x="13" y="21" width="38" height="26" rx="8" fill="var(--cream)" ' + K + '/>' +
+      FACE(32, 32, 1) + '<path d="M17 53l-2 6M47 53l2 6" ' + K + '/></svg>',
+    games: // smiling game controller
+      '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 19h28c9 0 14 8 14 18v3c0 9-7 13-12 8l-6-6H22l-6 6c-5 5-12 1-12-8v-3c0-10 5-18 14-18z" fill="var(--lilac)" ' + K + '/>' +
+      '<path d="M15 28v10M10 33h10" stroke="var(--on-pastel)" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<circle cx="47" cy="29" r="3.2" fill="var(--rose)" ' + K + '/><circle cx="53" cy="35" r="3.2" fill="var(--butter)" ' + K + '/>' + FACE(32, 30, .85, 5) +
+      SPARK(32, 8, 4.5, "var(--accent)") + "</svg>"
   };
-  const SHIP = // a little boat for the syllabus cards
-    '<svg viewBox="0 0 80 70" aria-hidden="true"><path d="M40 6v40" ' + K + '/><path d="M40 8l24 34H40z" fill="var(--cream)" ' + K + '/>' +
-    '<path d="M38 14L18 42h20z" fill="var(--cream)" ' + K + '/><path d="M40 6l12 4-12 4" fill="var(--accent)" ' + K + '/>' +
-    '<path d="M8 48h64l-8 14H16z" fill="var(--paper)" ' + K + '/><path d="M2 66c6-3 10-3 16 0s10 3 16 0 10-3 16 0 10 3 16 0 8-3 12 0" fill="none" stroke="var(--on-pastel)" stroke-width="2.5" stroke-linecap="round"/></svg>';
-  const BOOKS = // subject card picture
-    '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="10" height="32" rx="2" fill="var(--cream)" ' + K + '/>' +
-    '<rect x="16" y="6" width="10" height="36" rx="2" fill="var(--paper)" ' + K + '/><path d="M28 12l8-2 7 30-8 2z" fill="var(--cream)" ' + K + '/>' +
-    '<path d="M6 34h10M16 14h10" stroke="var(--accent)" stroke-width="3"/></svg>';
+  const SHIP = // a smiling little boat for the syllabus cards
+    '<svg viewBox="0 0 80 70" aria-hidden="true"><path d="M40 6v36" ' + K + '/><path d="M42 9c12 6 20 18 22 31H42z" fill="var(--cream)" ' + K + '/>' +
+    '<path d="M38 15c-9 6-15 15-17 25h17z" fill="var(--cream)" ' + K + '/><path d="M40 4l12 4-12 4" fill="var(--accent)" ' + K + '/>' +
+    '<path d="M6 44h68c-2 10-10 17-20 17H26C16 61 8 54 6 44z" fill="var(--peach)" ' + K + '/>' + FACE(40, 51, .9, 6) +
+    '<path d="M2 67c6-3 10-3 16 0s10 3 16 0 10-3 16 0 10 3 16 0 8-3 12 0" fill="none" stroke="var(--on-pastel)" stroke-width="2.5" stroke-linecap="round"/></svg>';
+  const BOOKS = // smiling book for the subject cards
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="6" fill="var(--cream)" ' + K + '/>' +
+    '<path d="M15 5v38" stroke="var(--accent)" stroke-width="3"/><path d="M9 11h6" ' + K + '/>' + FACE(27, 22, .8, 5) +
+    '<path d="M40 3l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="var(--butter)" stroke="var(--on-pastel)" stroke-width="1.5" stroke-linejoin="round"/></svg>';
   const TREE = '<svg class="isle-tree" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 38c0-10 0-18 2-26" fill="none" stroke="var(--on-pastel)" stroke-width="3" stroke-linecap="round"/>' +
     '<path d="M19 12c-4-6-10-6-14-3 5 0 9 1 14 3zM19 12c3-6 10-8 14-5-5 0-10 2-14 5zM19 12c-1-5 2-10 7-11-2 4-4 7-7 11z" fill="var(--good)" stroke="var(--on-pastel)" stroke-width="2" stroke-linejoin="round"/></svg>';
   const FLAG = '<svg class="isle-flag" viewBox="0 0 26 30" aria-hidden="true"><path d="M4 2v27" stroke="var(--on-pastel)" stroke-width="3" stroke-linecap="round"/><path d="M5 3h17l-4 5 4 5H5z" fill="var(--accent)" stroke="var(--on-pastel)" stroke-width="2" stroke-linejoin="round"/></svg>';
   const TICK = '<svg class="done" viewBox="0 0 20 20" aria-label="Opened before"><circle cx="10" cy="10" r="9" fill="var(--good)"/><path d="M6 10.5l2.6 2.5L14 7.5" fill="none" stroke="var(--cream)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const SPYGLASS = '<svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="40" fill="var(--sky)"/><path d="M22 58l34-26 8 10-34 26z" fill="var(--butter)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M56 32l6-5 9 11-6 5z" fill="var(--peach)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M38 64l-6 14M32 78h14" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>';
+  const SPYGLASS = '<svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="40" fill="var(--sky)"/>' +
+    '<path d="M56 56l14 14" stroke="var(--on-pastel)" stroke-width="9" stroke-linecap="round"/><path d="M57 57l12 12" stroke="var(--peach)" stroke-width="4.5" stroke-linecap="round"/>' +
+    '<circle cx="40" cy="40" r="21" fill="var(--cream)" stroke="var(--on-pastel)" stroke-width="3.5"/>' + FACE(40, 39, 1.2) + SPARK(70, 20, 5, "var(--butter)") + "</svg>";
   const SUBJECT_COLOURS = ["sky", "mint", "lilac", "butter", "rose", "peach"];
 
   /* ---------- 4. Steps: syllabus and medium ---------- */
@@ -556,22 +571,24 @@
     $("brandName").textContent = S.siteName;
     $("footerSite").textContent = S.siteName;
     $("tagline").textContent = S.tagline;
+    $("footerSite2").textContent = S.siteName;
     $("ownerName").textContent = o.name;
-    $("ownerName2").textContent = o.name;
     $("ownerQual").textContent = o.qualification;
-    $("ownerPhone").textContent = o.phone; $("ownerPhone").href = "tel:" + o.phone.replace(/\s/g, "");
-    $("ownerEmail").textContent = o.email; $("ownerEmail").href = "mailto:" + o.email;
+    $("ownerPhoneText").textContent = o.phone; $("ownerPhone").href = "tel:" + o.phone.replace(/\s/g, "");
+    $("ownerEmailText").textContent = o.email; $("ownerEmail").href = "mailto:" + o.email;
+    // Co-founder section
+    $("founderName").textContent = o.name;
+    $("founderRole").textContent = o.role || "Co-founder";
+    $("founderQual").textContent = o.qualification;
+    $("founderAbout").textContent = o.about || "";
+    $("founderAbout").hidden = !o.about;
+    if (o.photo) { $("founderPhoto").src = o.photo; document.querySelector(".footer-person img").src = o.photo; }
+    $("founderPhoto").alt = o.name;
+    $("founderEmailBtn").href = "mailto:" + o.email;
+    $("founderEmailBtn").textContent = "Email " + o.name.split(" ")[0];
     $("year").textContent = new Date().getFullYear();
     $("starCount").textContent = progress.stars;
-
-    document.querySelectorAll(".copy").forEach((btn) => btn.addEventListener("click", () => {
-      const text = $(btn.dataset.copy).textContent;
-      const done = () => { btn.textContent = "Copied"; setTimeout(() => { btn.textContent = "Copy"; }, 1500); };
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => selectText($(btn.dataset.copy)));
-      else selectText($(btn.dataset.copy));
-    }));
   }
-  function selectText(el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 
   // Back goes one level up: list -> subject -> island -> map
   function goUp() {

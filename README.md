@@ -34,6 +34,7 @@ You only need three files. Open them in a text editor. Notepad works, and **VS C
 |---|---|
 | Add or change papers, tutes, notes, videos, games | `js/content.js` |
 | Change subjects for a grade, the site name, footer details, island names | `js/settings.js` |
+| Change the co-founder photo or the sentence next to it | Put the new photo in `images/`, then edit `photo` and `about` in `js/settings.js` |
 | Change colours or fonts | `css/theme.css` |
 
 You don't need to touch `app.js`, `games.js` or `admin.js`.
