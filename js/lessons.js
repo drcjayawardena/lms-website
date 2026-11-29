@@ -11,81 +11,59 @@ window.LMS_LESSONS = {
   local: {
     en: {
       6: {
+        // Grade 6 lesson list given by Ravi (old syllabus, main topics)
         "Mathematics": [
-          "Circles",
-          "Place Value",
-          "Mathematical Operations on Whole Numbers",
-          "Time",
-          "Number Line",
-          "Estimation and Rounding Off",
-          "Angles",
-          "Directions",
-          "Fractions",
-          "Selection",
-          "Factors and Multiples",
-          "Rectilinear Plane Figures",
+          "Whole Numbers",
+          "Number Sentences",
+          "Addition and Subtraction",
+          "Multiplication and Division",
+          "Common Fractions",
           "Decimals",
-          "Types of Numbers and Number Patterns",
-          "Length",
-          "Liquid Measurements",
-          "Solids",
-          "Algebraic Symbols",
-          "Constructing Algebraic Expressions and Substitution",
-          "Mass",
-          "Ratio",
-          "Data Collection and Representation",
-          "Data Interpretation",
-          "Indices",
-          "Area"
+          "Time",
+          "Measurement",
+          "Length, Mass and Capacity",
+          "Temperature",
+          "Percentages",
+          "Geometry",
+          "Two-Dimensional Shapes",
+          "Three-Dimensional Objects",
+          "Symmetry",
+          "Transformations",
+          "Perimeter, Area and Volume",
+          "Data Handling",
+          "Probability",
+          "Numeric Patterns",
+          "Position and Movement"
         ],
         "Science": [
           "Wonders of the Living World",
           "Things Around Us",
           "Water as a Natural Resource",
-          "Energy in Day to Day Life",
+          "Energy in Day-to-Day Life",
           "Light and Vision",
           "Sound and Hearing",
           "Magnets",
           "Electricity for a Comfortable Life",
           "Heat and Its Effects",
-          "Food Related Interactions",
-          "Weather and Climate"
+          "Food Related Interactions"
         ],
         "English": [
-          "Hello",
-          "Leisure",
-          "Where's Everything?",
-          "What Can You See?",
-          "Aunt Minoli's Kitchen",
-          "What We Do",
-          "A Fine Day",
-          "A Visit to the Zoo",
-          "Sugar or Sand",
-          "Was It Yesterday?",
-          "Eco Friends"
+          "Listening",
+          "Speaking",
+          "Reading",
+          "Writing",
+          "Grammar",
+          "Vocabulary",
+          "Pronunciation",
+          "Literature"
         ],
-        "Civic Education": [
-          "Our School",
-          "The Region We Live in",
-          "A Good Citizen"
-        ],
-        "Geography": [
-          "The School and its Immediate Surroundings",
-          "Nature of the Land in the Immediate Surroundings of the House",
-          "Good Maintenance of the Immediate Surroundings of Your Home",
-          "Location of Sri Lanka"
-        ],
-        "Health & Physical Education": [
-          "Let us lead a happy and healthy life",
-          "Let us identify needs and desires",
-          "Let us improve personality through posture",
-          "Let us enjoy our leisure through recreational games",
-          "Let us develop basic athletic skills",
-          "Let us respect rules, regulations and ethics in sports",
-          "Let us get used to healthy food habits",
-          "Let us maintain a healthy body",
-          "Let us improve fitness for a balanced life",
-          "Let us be aware and face challenges"
+        "Sinhala": [
+          "Language Skills",
+          "Reading",
+          "Writing",
+          "Grammar",
+          "Vocabulary",
+          "Literature"
         ],
         "History": [
           "Defining History",
@@ -94,13 +72,34 @@ window.LMS_LESSONS = {
           "Settlements in Sri Lanka",
           "Our Brave Kings"
         ],
+        "Geography": [
+          "The School and Its Immediate Surroundings",
+          "Nature of the Land in the Immediate Surroundings of the House",
+          "Good Maintenance of the Immediate Surroundings of Your Home",
+          "Location of Sri Lanka"
+        ],
+        "Civic Education": [
+          "Our School",
+          "The Region We Live In",
+          "Qualities That Should Be Inculcated as a Good Citizen"
+        ],
         "ICT": [
           "Importance of Computers",
           "Use the Computer Laboratory Safely",
           "Operating System and File Management",
-          "Using Mouse and Keyboard to use Application Software",
-          "Algorithm & Flow Charts",
-          "Using the Internet for collecting Information and Communication"
+          "Using Mouse and Keyboard",
+          "Algorithms and Flow Charts",
+          "Using the Internet"
+        ],
+        "Health & Physical Education": [
+          "Personal Health",
+          "Personal Hygiene",
+          "Nutrition",
+          "Physical Fitness",
+          "Posture",
+          "Safety",
+          "Minor Games",
+          "Sports and Outdoor Activities"
         ]
       },
       7: {
