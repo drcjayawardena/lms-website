@@ -60,7 +60,7 @@
   const typeInfo = (t) => S.types.find((x) => x.id === t);
   // Grade 1 (Local) shows only fun things: games, story videos, worksheets and papers.
   const G1_TYPES = ["games", "videos", "worksheets", "papers"];
-  const isG1 = (g) => Number(g) <= 2 && state.path && state.path.syl === "local";
+  const isG1 = (g) => Number(g) <= 3 && state.path && state.path.syl === "local";
   const typesFor = (g) => isG1(g) ? G1_TYPES.map(typeInfo) : S.types.filter((t) => t.id !== "worksheets");
   const sylInfo = (id) => S.syllabuses.find((x) => x.id === id);
   const mediumLabel = (m) => (S.mediums.find((x) => x.id === m) || {}).label || m;
@@ -180,7 +180,8 @@
       "<p>Nine As. Zero panic. Maybe one tiny snack break. Grab a pencil, wake up your brain and let's go A-hunting!</p>" +
       '<div class="a-row" aria-label="Nine A grades">' + as + "</div>" +
       '<div class="quest-go"><a class="btn btn-primary" href="#local-si-g11">Start in Sinhala medium</a>' +
-      '<a class="btn" href="#local-en-g11">Start in English medium</a></div></div></section>';
+      '<a class="btn" href="#local-en-g11">Start in English medium</a>' +
+      '<a class="btn btn-mcq" href="https://drcjayawardena.github.io/ol-science-ict-quest/" target="_blank" rel="noopener">🎯 O/L MCQ quiz game</a></div></div></section>';
   }
 
   /* ---------- 4. Steps: syllabus and medium ---------- */
@@ -542,7 +543,7 @@
     }
     const subj = r.subject ? subjectNameByEn(r.subject, r) : "";
     const card = $("modalCard");
-    card.classList.toggle("g1", Number(r.grade) <= 2 && r.syllabus === "local");
+    card.classList.toggle("g1", Number(r.grade) <= 3 && r.syllabus === "local");
     const head =
       '<button class="icon-btn modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>' +
       '<h2 class="' + siClass(r.title).trim() + '">' + esc(r.title) + "</h2>" +

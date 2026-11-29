@@ -65,8 +65,11 @@
       if (les.s) ACTS.push({ id: "sort", name: L.sort, icon: "🧺", c: "k-lilac" });
       const cheer = (el) => { el.textContent = L.great[Math.floor(Math.random() * L.great.length)]; el.className = "k-msg yay"; };
       const oops = (el) => { el.textContent = L.tryAgain; el.className = "k-msg oops"; };
+      // Each lesson has its own game style (les.m), so lessons feel different. Old data without les.m shows a menu.
+      const RUN = () => ({ find, memory, pop, quiz, sort });
       function menu() {
         clear();
+        if (les.m && RUN()[les.m]) return RUN()[les.m]();
         box.innerHTML = '<div class="k-head"><span class="k-big">' + esc(les.i) + '</span><b>' + esc(les.n) + "</b></div>" +
           '<p class="k-note">' + L.pick + '</p><div class="k-acts">' + ACTS.map((a, k) =>
             '<button type="button" class="k-act ' + a.c + '" data-k="' + k + '"><span>' + a.icon + "</span>" + esc(a.name) + "</button>").join("") + "</div>";
@@ -76,10 +79,10 @@
         const stars = score >= total ? 3 : score >= total / 2 ? 2 : 1;
         api.addStars(stars);
         box.innerHTML = '<div class="k-win"><div class="k-confetti">🎉⭐🎈⭐🎉</div><b>' + L.done + "</b><p>" + L.stars(stars) + '</p><div class="k-stars">' + "⭐".repeat(stars) + "</div>" +
-          '<button type="button" class="k-btn k-sun">' + L.back + "</button></div>";
+          '<button type="button" class="k-btn k-sun">' + (les.m ? "🔁 " + L.again : L.back) + "</button></div>";
         box.querySelector("button").addEventListener("click", menu);
       }
-      const top = (title, i, n) => '<div class="k-top"><button type="button" class="k-home" aria-label="Back">◀</button><b>' + title + '</b><span class="k-dots">' +
+      const top = (title, i, n) => '<div class="k-top">' + (les.m ? '<span class="k-big" style="font-size:2rem">' + esc(les.i) + "</span>" : '<button type="button" class="k-home" aria-label="Back">◀</button>') + "<b>" + title + '</b><span class="k-dots">' +
         Array.from({ length: n }, (_, k) => '<i class="' + (k < i ? "on" : "") + '"></i>').join("") + "</span></div>";
       const bindHome = () => { const h = box.querySelector(".k-home"); if (h) h.addEventListener("click", menu); };
 
