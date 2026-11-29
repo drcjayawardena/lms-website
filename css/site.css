@@ -603,3 +603,15 @@ body::before { /* paints the phone status-bar strip */
 .mq-path span.on { background: #7fc8f8; } .mq-path .isle { width: auto; background: none; font-size: 22px; }
 .mq-timer { height: 10px; background: #ece6ff; border-radius: 99px; overflow: hidden; margin: 8px 0; } .mq-timer span { display: block; height: 100%; width: 100%; background: #e0567a; transition: width .1s linear; }
 @media (max-width: 420px) { .mq-match { grid-template-columns: 1.3fr 1fr; gap: 6px; } .mq-card { font-size: .82rem; padding: 7px; } }
+
+/* Model papers: one compact card per paper with Paper and Answers buttons */
+.mp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; padding: 4px 12px 14px; }
+.mp-card { border: 2px solid var(--ink); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.mp-card.c-sky { background: #dff0ff; } .mp-card.c-mint { background: #dcf5ea; } .mp-card.c-butter { background: #fff1c9; } .mp-card.c-rose { background: #ffe1ea; } .mp-card.c-lilac { background: #ece6ff; }
+.mp-name { font-weight: 700; color: #2d2742; display: flex; align-items: center; gap: 4px; }
+.mp-name svg { width: 16px; height: 16px; }
+.mp-btns { display: flex; gap: 6px; }
+.mp-btn { flex: 1; text-align: center; text-decoration: none; font-size: .85rem; font-weight: 600; color: #2d2742; background: #fff; border: 1.5px solid #2d2742; border-radius: 10px; padding: 7px 4px; white-space: nowrap; }
+.mp-btn:hover { background: #2d2742; color: #fff; }
+.mp-btn.ans { background: #fffdf4; }
+@media (max-width: 420px) { .mp-grid { grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 8px 12px; } .mp-btn { font-size: .78rem; padding: 6px 2px; } .mp-btns { flex-direction: column; } }

@@ -422,13 +422,14 @@
     if (byTerm) {
       // Local past papers are grouped by school term instead of by lesson
       const TERMS = isSi() ? ["පළමු වාරය", "දෙවන වාරය", "තෙවන වාරය"] : ["First Term", "Second Term", "Third Term"];
+      const firstTerm = [1, 2, 3].find((n) => items.some((r) => Number(r.term) === n));
       body = '<div class="lessons">' + TERMS.map((tn, i) => {
         const mine = items.filter((r) => Number(r.term) === i + 1);
-        return '<details class="lesson' + (mine.length ? " has" : "") + '"' + (mine.length ? " open" : "") + "><summary>" +
+        return '<details class="lesson' + (mine.length ? " has" : "") + '"' + (i + 1 === firstTerm ? " open" : "") + "><summary>" +
           '<span class="lesson-no">' + (i + 1) + "</span>" +
           '<span class="lesson-name' + siClass(tn) + '">' + esc(tn) + "</span>" +
           '<span class="lesson-count">' + (mine.length ? mine.length : (isSi() ? "ළඟදීම" : "Soon")) + "</span></summary>" +
-          (mine.length ? '<div class="list">' + mine.map(resourceCard).join("") + "</div>"
+          (mine.length ? paperGrid(mine)
             : '<p class="lesson-empty">' + (isSi() ? "මෙම වාරයට තවම ප්‍රශ්න පත්‍ර නැත." : "No papers for this term yet. Check back soon!") + "</p>") +
           "</details>";
       }).join("") + "</div>";
@@ -493,7 +494,23 @@
       '<span class="res-go">' + (opened ? TICK : "") + action + " ›</span></button>";
   }
 
+  // Model papers that come with an answer sheet: one small card with two buttons
+  function paperGrid(list) {
+    const pairs = list.filter((r) => r.answers), rest = list.filter((r) => !r.answers);
+    const A = isSi() ? ["ප්‍රශ්න පත්‍රය", "පිළිතුරු"] : ["Paper", "Answers"];
+    return (pairs.length ? '<div class="mp-grid">' + pairs.map((r, i) =>
+      '<div class="mp-card c-' + ["sky", "mint", "butter", "rose", "lilac"][i % 5] + '">' +
+        '<span class="mp-name' + siClass(r.title) + '">' + (progress.opened.includes(r.id) ? TICK : "") + esc(r.title) + "</span>" +
+        '<span class="mp-btns"><a class="mp-btn" data-open="' + r.id + '" href="' + esc(encodeURI(r.file)) + '" target="_blank" rel="noopener">📄 ' + A[0] + "</a>" +
+        '<a class="mp-btn ans" href="' + esc(encodeURI(r.answers)) + '" target="_blank" rel="noopener">✅ ' + A[1] + "</a></span></div>").join("") + "</div>" : "") +
+      (rest.length ? '<div class="list">' + rest.map(resourceCard).join("") + "</div>" : "");
+  }
+
   function bindCards(root) {
+    root.querySelectorAll("[data-open]").forEach((a) => a.addEventListener("click", () => {
+      const id = Number(a.dataset.open);
+      if (!progress.opened.includes(id)) { progress.opened.push(id); store.set("lms-opened", progress.opened); }
+    }));
     root.querySelectorAll(".res").forEach((b) =>
       b.addEventListener("click", () => openResource(content.find((r) => String(r.id) === b.dataset.id))));
   }

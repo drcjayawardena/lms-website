@@ -163,6 +163,7 @@
     $("iMedium").value = r ? r.medium : "si";
     $("iYear").value = r && r.year ? r.year : "";
     $("iFile").value = r ? r.file || "" : "";
+    $("iAnswers").value = r ? r.answers || "" : "";
     $("iIsPlaylist").checked = !!(r && "playlist" in r);
     $("iVideo").value = r ? (("playlist" in r) ? r.playlist : r.video) || "" : "";
     $("iGame").value = r && r.game ? r.game : "balloon-sums";
@@ -221,6 +222,7 @@
     fillSubjects();
     const t = $("iType").value;
     $("fileField").hidden = !FILE_TYPES.includes(t);
+    $("answersField").hidden = t !== "papers";
     $("videoField").hidden = t !== "videos";
     $("gameField").hidden = t !== "games";
     $("levelField").hidden = !(t === "games" && $("iGame").value === "balloon-sums");
@@ -274,6 +276,7 @@
     if ($("iLesson").value && t === "papers" && $("iSyllabus").value === "local") r.term = Number($("iLesson").value);
     else if ($("iLesson").value && t !== "games") r.lesson = Number($("iLesson").value);
     if (FILE_TYPES.includes(t)) r.file = $("iFile").value.trim();
+    if (t === "papers" && $("iAnswers").value.trim()) r.answers = $("iAnswers").value.trim();
     if (t === "videos") { if ($("iIsPlaylist").checked) r.playlist = $("iVideo").value.trim(); else r.video = $("iVideo").value.trim(); }
     if (t === "games") { r.game = $("iGame").value; if (r.game === "balloon-sums") r.level = Number($("iLevel").value); }
     if ($("iAbout").value.trim()) r.about = $("iAbout").value.trim();
@@ -291,7 +294,7 @@
   $("cancelEdit").addEventListener("click", () => { editingId = null; show("content"); });
 
   /* ---------- Publish ---------- */
-  const ORDER = ["id", "title", "type", "grade", "medium", "syllabus", "subject", "lesson", "term", "year", "file", "video", "playlist", "game", "level", "pairs", "about"];
+  const ORDER = ["id", "title", "type", "grade", "medium", "syllabus", "subject", "lesson", "term", "year", "file", "answers", "video", "playlist", "game", "level", "pairs", "about"];
   function buildExport() {
     const line = (r) => "  { " + ORDER.filter((k) => r[k] !== undefined && (r[k] !== "" || k === "playlist"))
       .map((k) => k + ": " + JSON.stringify(r[k])).join(", ") + " }";
