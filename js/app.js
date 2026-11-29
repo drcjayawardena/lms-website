@@ -88,8 +88,9 @@
   function lessonsFor(p, g, subjectEn) {
     const L = window.LMS_LESSONS || {};
     const bySyl = L[p.syl] || {};
-    const byMed = bySyl[p.medium] || bySyl.en || {};
-    return ((byMed[g] || {})[subjectEn]) || [];
+    const pick = (m) => (((bySyl[m] || {})[g] || {})[subjectEn]) || [];
+    const own = pick(p.medium);
+    return own.length ? own : pick("en");
   }
   const subjectNameByEn = (en, r) => {
     if (r.medium !== "si") return en;

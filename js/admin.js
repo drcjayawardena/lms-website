@@ -190,7 +190,9 @@
   // Lessons for the chosen syllabus, medium, grade and subject, from lessons.js
   function fillLessons(want) {
     const L = (window.LMS_LESSONS || {})[$("iSyllabus").value] || {};
-    const list = ((L[$("iMedium").value] || L.en || {})[$("iGrade").value] || {})[$("iSubject").value] || [];
+    const pick = (m) => ((L[m] || {})[$("iGrade").value] || {})[$("iSubject").value] || [];
+    const own = pick($("iMedium").value);
+    const list = own.length ? own : pick("en");
     const keep = want != null ? String(want) : $("iLesson").value;
     $("iLesson").innerHTML = opt("", list.length ? "Whole subject (no lesson)" : "No lessons listed") +
       list.map((n, i) => opt(String(i + 1), (i + 1) + ". " + n)).join("");
