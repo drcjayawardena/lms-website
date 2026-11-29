@@ -416,9 +416,25 @@
       { label: name, hash: base() + "-g" + g + "-s" + sIdx }, { label: typeLabel(info) }]);
     const items = itemsFor(g, s.en).filter((r) => r.type === t)
       .sort((a, b) => (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title));
-    const lessons = t === "games" ? [] : lessonsFor(state.path, g, s.en);
+    const byTerm = t === "papers" && state.path && state.path.syl === "local";
+    const lessons = (t === "games" || byTerm) ? [] : lessonsFor(state.path, g, s.en);
     let body;
-    if (lessons.length) {
+    if (byTerm) {
+      // Local past papers are grouped by school term instead of by lesson
+      const TERMS = isSi() ? ["පළමු වාරය", "දෙවන වාරය", "තෙවන වාරය"] : ["First Term", "Second Term", "Third Term"];
+      body = '<div class="lessons">' + TERMS.map((tn, i) => {
+        const mine = items.filter((r) => Number(r.term) === i + 1);
+        return '<details class="lesson' + (mine.length ? " has" : "") + '"' + (mine.length ? " open" : "") + "><summary>" +
+          '<span class="lesson-no">' + (i + 1) + "</span>" +
+          '<span class="lesson-name' + siClass(tn) + '">' + esc(tn) + "</span>" +
+          '<span class="lesson-count">' + (mine.length ? mine.length : (isSi() ? "ළඟදීම" : "Soon")) + "</span></summary>" +
+          (mine.length ? '<div class="list">' + mine.map(resourceCard).join("") + "</div>"
+            : '<p class="lesson-empty">' + (isSi() ? "මෙම වාරයට තවම ප්‍රශ්න පත්‍ර නැත." : "No papers for this term yet. Check back soon!") + "</p>") +
+          "</details>";
+      }).join("") + "</div>";
+      const other = items.filter((r) => !(Number(r.term) >= 1 && Number(r.term) <= 3));
+      if (other.length) body += '<h3 class="section-title">' + (isSi() ? "වෙනත් ප්‍රශ්න පත්‍ර" : "Other papers") + '</h3><div class="list">' + other.map(resourceCard).join("") + "</div>";
+    } else if (lessons.length) {
       // One block per lesson, in textbook order. Items with no lesson go last.
       const LW = isSi() ? "පාඩම" : "Lesson";
       body = '<p class="lesson-note">' + (isSi() ? "පාඩම " + lessons.length + " ක් · පාඩමක් තෝරන්න" : lessons.length + " lessons · tap a lesson to open it") + "</p>" +

@@ -17,6 +17,8 @@
      subject   the ENGLISH subject name, written exactly as in settings.js
                e.g. "Mathematics" (Sinhala medium shows the Sinhala name)
      year      optional, for past papers
+     term      Local past papers only: 1, 2 or 3 (First, Second, Third Term)
+     lesson    optional lesson number from lessons.js (not for past papers)
      file      for PDFs: put the PDF in its folder inside  files/
                files / Syllabus / Medium (Local only) / Grade / Subject / Type
                e.g. "files/Local/Sinhala Medium/Grade 5/Scholarship/Past Papers/2024.pdf"
@@ -27,7 +29,8 @@
      playlist  for a LESSON PLAYLIST: a YouTube playlist link
                ("https://www.youtube.com/playlist?list=PL...")
                Leave "" empty to show it as "coming soon".
-     game      for games: "balloon-sums" or "word-match"
+     game      for games: "balloon-sums", "word-match" or "maths-quest"
+               (maths-quest uses the grade's questions in js/maths-quiz.js)
      level     for balloon-sums: 1 (easy) to 4 (hard)
      about     one short sentence
 
@@ -72,7 +75,7 @@ window.LMS_CONTENT = [
   { id: 24, title: "Algebra first steps", type: "videos", grade: 7, medium: "en", syllabus: "edexcel", subject: "Mathematics", video: "", about: "Letters that stand for numbers." },
   { id: 25, title: "විද්‍යාව: සෛලය", type: "notes", grade: 7, medium: "si", syllabus: "local", subject: "Science", file: "files/Local/Sinhala Medium/Grade 7/Science/Notes/cell.pdf", about: "Plant and animal cells compared." },
 
-  { id: 26, title: "Second term paper 2024", type: "papers", grade: 8, medium: "en", syllabus: "local", subject: "Mathematics", year: 2024, file: "files/Local/English Medium/Grade 8/Mathematics/Past Papers/term2-2024.pdf", about: "With marking scheme." },
+  { id: 26, title: "Second term paper 2024", type: "papers", grade: 8, medium: "en", syllabus: "local", subject: "Mathematics", year: 2024, term: 2, file: "files/Local/English Medium/Grade 8/Mathematics/Past Papers/term2-2024.pdf", about: "With marking scheme." },
   { id: 27, title: "Forces and motion", type: "tutes", grade: 8, medium: "en", syllabus: "edexcel", subject: "Science", file: "files/Edexcel/Grade 8/Science/Tutes/forces.pdf", about: "Worked examples and practice." },
 
   { id: 28, title: "Chemical reactions", type: "short", grade: 9, medium: "en", syllabus: "cambridge", subject: "Science", file: "files/Cambridge/Grade 9/Science/Short Notes/reactions.pdf", about: "Reaction types in one table." },
@@ -102,6 +105,12 @@ window.LMS_CONTENT = [
   { id: 48, title: "Number bonds to 10", type: "videos", grade: 1, medium: "si", syllabus: "local", subject: "Mathematics", video: "", about: "Count and make ten with beads." },
   { id: 49, title: "IGCSE Algebra: full playlist", type: "videos", grade: 10, medium: "en", syllabus: "edexcel", subject: "Mathematics", playlist: "", about: "Expanding, factorising and solving equations." },
   { id: 50, title: "Word match: opposites", type: "games", grade: 2, medium: "en", syllabus: "edexcel", subject: "English", game: "word-match", about: "Match each word with its opposite." },
+
+  // Maths Quest games, one per grade, questions in js/maths-quiz.js
+  { id: 406, title: "Maths Quest: Grade 6", type: "games", grade: 6, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "Quiz questions from every Grade 6 Maths lesson. Pick a lesson or play them all." },
+  { id: 407, title: "Maths Quest: Grade 7", type: "games", grade: 7, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "Quiz questions from every Grade 7 Maths lesson. Pick a lesson or play them all." },
+  { id: 408, title: "Maths Quest: Grade 8", type: "games", grade: 8, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "Quiz questions from every Grade 8 Maths lesson. Pick a lesson or play them all." },
+  { id: 409, title: "Maths Quest: Grade 9", type: "games", grade: 9, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "Quiz questions from every Grade 9 Maths lesson. Pick a lesson or play them all." },
 
   // Grade 6 Mathematics short notes, one PDF per lesson
   { id: 51, title: "Short note", type: "short", grade: 6, medium: "en", syllabus: "local", subject: "Mathematics", lesson: 1, file: "files/Local/English Medium/Grade 6/Mathematics/Short Notes/01-whole-numbers.pdf", about: "Lesson 1: Whole Numbers. PDF to open or download." },

@@ -174,7 +174,7 @@
       if (![...$("iSubject").options].some((o) => o.value === r.subject)) $("iSubject").insertAdjacentHTML("beforeend", opt(r.subject, r.subject));
       $("iSubject").value = r.subject;
     }
-    fillLessons(r && r.lesson ? r.lesson : "");
+    fillLessons(r ? (r.type === "papers" && r.syllabus === "local" ? (r.term || "") : (r.lesson || "")) : "");
   }
 
   // Subjects for the chosen syllabus and grade, from settings.js
@@ -194,10 +194,17 @@
     const own = pick($("iMedium").value);
     const list = own.length ? own : pick("en");
     const keep = want != null ? String(want) : $("iLesson").value;
-    $("iLesson").innerHTML = opt("", list.length ? "Whole subject (no lesson)" : "No lessons listed") +
-      list.map((n, i) => opt(String(i + 1), (i + 1) + ". " + n)).join("");
+    const byTerm = $("iType").value === "papers" && $("iSyllabus").value === "local";
+    $("iLesson").previousElementSibling.textContent = byTerm ? "Term" : "Lesson";
+    if (byTerm) {
+      $("iLesson").innerHTML = opt("", "No term (e.g. O/L or scholarship paper)") +
+        ["First Term", "Second Term", "Third Term"].map((n, i) => opt(String(i + 1), n)).join("");
+    } else {
+      $("iLesson").innerHTML = opt("", list.length ? "Whole subject (no lesson)" : "No lessons listed") +
+        list.map((n, i) => opt(String(i + 1), (i + 1) + ". " + n)).join("");
+    }
     $("iLesson").value = [...$("iLesson").options].some((o) => o.value === keep) ? keep : "";
-    $("iLesson").disabled = !list.length || $("iType").value === "games";
+    $("iLesson").disabled = byTerm ? false : (!list.length || $("iType").value === "games");
   }
   // Only syllabuses with more than one medium (Local) can pick Sinhala
   function fillMediums() {
@@ -264,7 +271,8 @@
       subject: $("iSubject").value
     };
     if ($("iYear").value) r.year = Number($("iYear").value);
-    if ($("iLesson").value && t !== "games") r.lesson = Number($("iLesson").value);
+    if ($("iLesson").value && t === "papers" && $("iSyllabus").value === "local") r.term = Number($("iLesson").value);
+    else if ($("iLesson").value && t !== "games") r.lesson = Number($("iLesson").value);
     if (FILE_TYPES.includes(t)) r.file = $("iFile").value.trim();
     if (t === "videos") { if ($("iIsPlaylist").checked) r.playlist = $("iVideo").value.trim(); else r.video = $("iVideo").value.trim(); }
     if (t === "games") { r.game = $("iGame").value; if (r.game === "balloon-sums") r.level = Number($("iLevel").value); }
@@ -283,7 +291,7 @@
   $("cancelEdit").addEventListener("click", () => { editingId = null; show("content"); });
 
   /* ---------- Publish ---------- */
-  const ORDER = ["id", "title", "type", "grade", "medium", "syllabus", "subject", "lesson", "year", "file", "video", "playlist", "game", "level", "pairs", "about"];
+  const ORDER = ["id", "title", "type", "grade", "medium", "syllabus", "subject", "lesson", "term", "year", "file", "video", "playlist", "game", "level", "pairs", "about"];
   function buildExport() {
     const line = (r) => "  { " + ORDER.filter((k) => r[k] !== undefined && (r[k] !== "" || k === "playlist"))
       .map((k) => k + ": " + JSON.stringify(r[k])).join(", ") + " }";

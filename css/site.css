@@ -570,3 +570,18 @@ body::before { /* paints the phone status-bar strip */
   .quest-pic svg { width: 96px; height: 96px; }
   .choices:not(.two) .choice svg { padding: 4px 6px; }
 }
+
+/* ---------- Maths Quest game ---------- */
+.mq-lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-top: 10px; }
+.mq-pick { text-align: left; border: 2px solid var(--line, #e2dcf5); background: #fff; border-radius: 14px; padding: 10px 12px; font: inherit; cursor: pointer; }
+.mq-pick b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--lilac, #e4dcff); margin-right: 6px; }
+.mq-pick:hover, .mq-pick:focus-visible { border-color: var(--ink, #2d2742); }
+.mq-all { grid-column: 1 / -1; text-align: center; font-weight: 700; background: var(--butter, #ffe7b0); }
+.mq-lesson { font-size: .85rem; opacity: .8; }
+.mq-q { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.3rem, 4vw, 1.8rem); text-align: center; margin: 18px 0; }
+.mq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mq-opt { border: 3px solid var(--ink, #2d2742); border-radius: 16px; padding: 14px 10px; font: inherit; font-weight: 700; font-size: 1.15rem; cursor: pointer; min-height: 64px; }
+.mq-opt.right { outline: 4px solid #2f8f6b; outline-offset: 2px; }
+.mq-opt.wrong { opacity: .45; }
+@media (max-width: 420px) { .mq-opts { grid-template-columns: 1fr; } .mq-lessons { grid-template-columns: 1fr; } }
+.mq-opt.c-rose { background: #ffe1ea; } .mq-opt.c-sky { background: #dff0ff; } .mq-opt.c-mint { background: #dcf5ea; } .mq-opt.c-butter { background: #fff1c9; }

@@ -165,8 +165,74 @@
   }
 
   /* ---------- List of games (name used in content.js) ---------- */
+
+  /* ---------- 3. Maths Quest (lesson quiz) ----------
+     Questions live in js/maths-quiz.js, keyed by grade.
+     The child picks "All lessons" or one lesson, then answers
+     up to 10 multiple-choice questions.                          */
+  function mathsQuest(box, item, api) {
+    const g = item.grade;
+    const bank = ((window.LMS_MATHS_QUIZ || {})[g]) || [];
+    const lessons = ((((window.LMS_LESSONS || {}).local || {}).en || {})[g] || {}).Mathematics || [];
+    const ROUNDS = 10;
+    let qs = [], round = 0, score = 0, timer = null, stopped = false;
+
+    function menu() {
+      const has = (i) => bank.some((q) => q[0] === i + 1);
+      box.innerHTML =
+        '<div class="game-top"><div class="question">Grade ' + g + ' Maths Quest</div>' +
+        '<span class="score">' + bank.length + " questions</span></div>" +
+        '<p class="note">Pick a lesson, or play them all mixed up!</p>' +
+        '<div class="mq-lessons"><button type="button" class="mq-pick mq-all" data-l="0">⭐ All lessons</button>' +
+        lessons.map((n, i) => has(i) ? '<button type="button" class="mq-pick" data-l="' + (i + 1) + '"><b>' + (i + 1) + "</b> " + n + "</button>" : "").join("") +
+        "</div>";
+      box.querySelectorAll(".mq-pick").forEach((b) => b.addEventListener("click", () => start(Number(b.dataset.l))));
+    }
+
+    function start(l) {
+      const pool = l ? bank.filter((q) => q[0] === l) : bank;
+      qs = shuffle(pool).slice(0, ROUNDS); round = 0; score = 0; next();
+    }
+
+    function next() {
+      if (stopped) return;
+      if (round >= qs.length) return finish();
+      const q = qs[round]; round++;
+      const ln = lessons[q[0] - 1] || "";
+      box.innerHTML =
+        '<div class="game-top"><span class="score">Question ' + round + " of " + qs.length + " · Score " + score + "</span>" +
+        '<span class="score mq-lesson">Lesson ' + q[0] + (ln ? ": " + ln : "") + "</span></div>" +
+        '<div class="mq-q">' + q[1] + "</div>" +
+        '<div class="mq-opts">' + shuffle(q.slice(2)).map((o, i) => '<button type="button" class="mq-opt ' + COLOURS[i % COLOURS.length] + '">' + o + "</button>").join("") + "</div>" +
+        '<p class="note mq-msg" aria-live="polite"></p>';
+      let done = false;
+      box.querySelectorAll(".mq-opt").forEach((b) => b.addEventListener("click", () => {
+        if (done) return; done = true;
+        const right = b.textContent === q[2];
+        if (right) { score++; b.classList.add("right"); box.querySelector(".mq-msg").textContent = "Yes! Well done 🎉"; }
+        else {
+          b.classList.add("wrong");
+          box.querySelectorAll(".mq-opt").forEach((x) => { if (x.textContent === q[2]) x.classList.add("right"); });
+          box.querySelector(".mq-msg").textContent = "Oops! The answer is " + q[2] + ".";
+        }
+        timer = setTimeout(next, right ? 900 : 1800);
+      }));
+    }
+
+    function finish() {
+      const n = qs.length;
+      const stars = score >= n - 1 ? 3 : score >= n / 2 ? 2 : 1;
+      api.addStars(stars);
+      winScreen(box, score + " out of " + n + "!", score >= n - 1 ? "Maths superstar!" : "Good try. Play again to beat your score.", stars, menu);
+    }
+
+    menu();
+    return () => { stopped = true; clearTimeout(timer); };
+  }
+
   window.LMS_GAMES = {
     "balloon-sums": balloonSums,
-    "word-match": wordMatch
+    "word-match": wordMatch,
+    "maths-quest": mathsQuest
   };
 })();
