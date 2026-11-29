@@ -585,3 +585,21 @@ body::before { /* paints the phone status-bar strip */
 .mq-opt.wrong { opacity: .45; }
 @media (max-width: 420px) { .mq-opts { grid-template-columns: 1fr; } .mq-lessons { grid-template-columns: 1fr; } }
 .mq-opt.c-rose { background: #ffe1ea; } .mq-opt.c-sky { background: #dff0ff; } .mq-opt.c-mint { background: #dcf5ea; } .mq-opt.c-butter { background: #fff1c9; }
+.mq-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.mq-mode { flex-basis: 100%; font-size: .8rem; opacity: .75; margin-left: 32px; }
+.mq-sky { height: 260px; }
+.mq-balloon .b { font-size: .95rem; padding: 0 4px; }
+.mq-tf { text-align: center; } .mq-claim { font-size: 1.3rem; margin: 6px 0 16px; background: #fff8e6; border-radius: 14px; padding: 10px; }
+.mq-tf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mq-match { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+.mq-col { display: flex; flex-direction: column; gap: 8px; }
+.mq-card { border: 2.5px solid var(--ink, #2d2742); border-radius: 14px; padding: 10px; font: inherit; text-align: left; background: #fff; cursor: pointer; min-height: 52px; }
+.mq-right { text-align: center; font-weight: 700; }
+.mq-card.sel { outline: 4px solid #7b6cd9; outline-offset: 2px; }
+.mq-card.right { opacity: .5; border-color: #2f8f6b; }
+.mq-card.shake { animation: mqshake .35s; } @keyframes mqshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.mq-path { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0; }
+.mq-path span { width: 22px; height: 22px; border-radius: 50%; background: #dff0ff; display: grid; place-items: center; font-size: 14px; }
+.mq-path span.on { background: #7fc8f8; } .mq-path .isle { width: auto; background: none; font-size: 22px; }
+.mq-timer { height: 10px; background: #ece6ff; border-radius: 99px; overflow: hidden; margin: 8px 0; } .mq-timer span { display: block; height: 100%; width: 100%; background: #e0567a; transition: width .1s linear; }
+@media (max-width: 420px) { .mq-match { grid-template-columns: 1.3fr 1fr; gap: 6px; } .mq-card { font-size: .82rem; padding: 7px; } }

@@ -166,64 +166,193 @@
 
   /* ---------- List of games (name used in content.js) ---------- */
 
-  /* ---------- 3. Maths Quest (lesson quiz) ----------
-     Questions live in js/maths-quiz.js, keyed by grade.
-     The child picks "All lessons" or one lesson, then answers
-     up to 10 multiple-choice questions.                          */
+  /* ---------- 3. Maths Quest (lesson games) ----------
+     Questions live in js/maths-quiz.js: LMS_MATHS_QUIZ[grade][lesson].
+     Each lesson plays as a different kind of game so it stays fun:
+     Quiz Cards, Balloon Pop, True or False, Match It, Treasure Path, Speed Run. */
+  const MODES = [
+    { id: "quiz", name: "Quiz Cards", icon: "🃏" },
+    { id: "balloon", name: "Balloon Pop", icon: "🎈" },
+    { id: "tf", name: "True or False", icon: "✅" },
+    { id: "match", name: "Match It", icon: "🧩" },
+    { id: "path", name: "Treasure Path", icon: "🗺️" },
+    { id: "speed", name: "Speed Run", icon: "⚡" }
+  ];
   function mathsQuest(box, item, api) {
     const g = item.grade;
-    const bank = ((window.LMS_MATHS_QUIZ || {})[g]) || [];
+    const bank = ((window.LMS_MATHS_QUIZ || {})[g]) || {};
     const lessons = ((((window.LMS_LESSONS || {}).local || {}).en || {})[g] || {}).Mathematics || [];
-    const ROUNDS = 10;
-    let qs = [], round = 0, score = 0, timer = null, stopped = false;
+    let timer = null, stopped = false;
+    const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(() => { if (!stopped) fn(); }, ms); };
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
     function menu() {
-      const has = (i) => bank.some((q) => q[0] === i + 1);
+      clearTimeout(timer);
       box.innerHTML =
-        '<div class="game-top"><div class="question">Grade ' + g + ' Maths Quest</div>' +
-        '<span class="score">' + bank.length + " questions</span></div>" +
-        '<p class="note">Pick a lesson, or play them all mixed up!</p>' +
-        '<div class="mq-lessons"><button type="button" class="mq-pick mq-all" data-l="0">⭐ All lessons</button>' +
-        lessons.map((n, i) => has(i) ? '<button type="button" class="mq-pick" data-l="' + (i + 1) + '"><b>' + (i + 1) + "</b> " + n + "</button>" : "").join("") +
-        "</div>";
-      box.querySelectorAll(".mq-pick").forEach((b) => b.addEventListener("click", () => start(Number(b.dataset.l))));
+        '<div class="game-top"><div class="question">Grade ' + g + " Maths Quest</div>" +
+        '<span class="score">' + lessons.length + " lessons · 25 questions each</span></div>" +
+        '<p class="note">Every lesson is a different game. Pick one!</p>' +
+        '<div class="mq-lessons">' + lessons.map((n, i) => {
+          const m = MODES[i % MODES.length];
+          return bank[i + 1] ? '<button type="button" class="mq-pick" data-l="' + (i + 1) + '"><b>' + (i + 1) + "</b> " + esc(n) +
+            '<span class="mq-mode">' + m.icon + " " + m.name + "</span></button>" : "";
+        }).join("") + "</div>";
+      box.querySelectorAll(".mq-pick").forEach((b) => b.addEventListener("click", () => play(Number(b.dataset.l))));
     }
 
-    function start(l) {
-      const pool = l ? bank.filter((q) => q[0] === l) : bank;
-      qs = shuffle(pool).slice(0, ROUNDS); round = 0; score = 0; next();
+    function play(l) {
+      const qs = shuffle(bank[l]);
+      const mode = MODES[(l - 1) % MODES.length].id;
+      const title = l + ". " + (lessons[l - 1] || "");
+      const done = (score, total) => {
+        const stars = score >= total * 0.9 ? 3 : score >= total / 2 ? 2 : 1;
+        api.addStars(stars);
+        winScreen(box, score + " out of " + total + "!", score >= total * 0.9 ? "Maths superstar!" : "Good try. Play again to beat your score.", stars, menu);
+      };
+      ({ quiz: quizMode, balloon: balloonMode, tf: tfMode, match: matchMode, path: pathMode, speed: speedMode })[mode](qs, title, done);
     }
 
-    function next() {
-      if (stopped) return;
-      if (round >= qs.length) return finish();
-      const q = qs[round]; round++;
-      const ln = lessons[q[0] - 1] || "";
-      box.innerHTML =
-        '<div class="game-top"><span class="score">Question ' + round + " of " + qs.length + " · Score " + score + "</span>" +
-        '<span class="score mq-lesson">Lesson ' + q[0] + (ln ? ": " + ln : "") + "</span></div>" +
-        '<div class="mq-q">' + q[1] + "</div>" +
-        '<div class="mq-opts">' + shuffle(q.slice(2)).map((o, i) => '<button type="button" class="mq-opt ' + COLOURS[i % COLOURS.length] + '">' + o + "</button>").join("") + "</div>" +
-        '<p class="note mq-msg" aria-live="polite"></p>';
-      let done = false;
-      box.querySelectorAll(".mq-opt").forEach((b) => b.addEventListener("click", () => {
-        if (done) return; done = true;
-        const right = b.textContent === q[2];
-        if (right) { score++; b.classList.add("right"); box.querySelector(".mq-msg").textContent = "Yes! Well done 🎉"; }
-        else {
-          b.classList.add("wrong");
-          box.querySelectorAll(".mq-opt").forEach((x) => { if (x.textContent === q[2]) x.classList.add("right"); });
-          box.querySelector(".mq-msg").textContent = "Oops! The answer is " + q[2] + ".";
+    const top = (title, left) => '<div class="game-top"><span class="score">' + left + '</span><span class="score mq-lesson">' + esc(title) + "</span></div>";
+    const options = (q) => shuffle(q.slice(1));
+
+    // 1. Quiz Cards: four coloured answer cards
+    function quizMode(qs, title, done, extra) {
+      let i = 0, score = 0;
+      const ex = extra || {};
+      function next() {
+        if (i >= qs.length) return done(score, qs.length);
+        const q = qs[i]; i++;
+        box.innerHTML = top(title, (ex.label ? ex.label(i, score) : "Question " + i + " of " + qs.length + " · Score " + score)) +
+          (ex.header ? ex.header(i - 1, score) : "") +
+          '<div class="mq-q">' + esc(q[0]) + "</div>" +
+          '<div class="mq-opts">' + options(q).map((o, k) => '<button type="button" class="mq-opt ' + COLOURS[k % COLOURS.length] + '">' + esc(o) + "</button>").join("") + "</div>" +
+          '<p class="note mq-msg" aria-live="polite"></p>';
+        if (ex.onShow) ex.onShow(answer);
+        let answered = false;
+        function answer(btn) {
+          if (answered) return; answered = true;
+          if (ex.onAnswer) ex.onAnswer();
+          const right = btn && btn.textContent === q[1];
+          if (right) { score++; btn.classList.add("right"); box.querySelector(".mq-msg").textContent = ex.praise ? ex.praise(score) : "Yes! Well done 🎉"; }
+          else {
+            if (btn) btn.classList.add("wrong");
+            box.querySelectorAll(".mq-opt").forEach((x) => { if (x.textContent === q[1]) x.classList.add("right"); });
+            box.querySelector(".mq-msg").textContent = (btn ? "Oops! " : "Time's up! ") + "The answer is " + q[1] + ".";
+          }
+          later(next, right ? 800 : 1700);
         }
-        timer = setTimeout(next, right ? 900 : 1800);
-      }));
+        box.querySelectorAll(".mq-opt").forEach((b) => b.addEventListener("click", () => answer(b)));
+      }
+      next();
     }
 
-    function finish() {
-      const n = qs.length;
-      const stars = score >= n - 1 ? 3 : score >= n / 2 ? 2 : 1;
-      api.addStars(stars);
-      winScreen(box, score + " out of " + n + "!", score >= n - 1 ? "Maths superstar!" : "Good try. Play again to beat your score.", stars, menu);
+    // 2. Balloon Pop: tap the balloon with the right answer
+    function balloonMode(qs, title, done) {
+      let i = 0, score = 0;
+      function next() {
+        if (i >= qs.length) return done(score, qs.length);
+        const q = qs[i]; i++;
+        box.innerHTML = top(title, "Balloon " + i + " of " + qs.length + " · Popped " + score) +
+          '<div class="mq-q">' + esc(q[0]) + '</div><div class="sky-arena mq-sky"></div><p class="note mq-msg">Pop the right balloon before it flies away!</p>';
+        const arena = box.querySelector(".sky-arena"); let answered = false;
+        options(q).forEach((v, k) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "g-balloon mq-balloon " + COLOURS[k % COLOURS.length];
+          b.style.left = (3 + k * 25) + "%"; b.style.animationDuration = (9 + Math.random() * 2) + "s"; b.style.animationDelay = (k * .25) + "s";
+          b.innerHTML = '<span class="b">' + esc(v) + '</span><span class="s"></span>';
+          b.addEventListener("click", () => {
+            if (answered) return;
+            if (v === q[1]) { answered = true; score++; b.classList.add("popped"); later(next, 600); }
+            else { b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); }
+          });
+          b.addEventListener("animationend", (e) => {
+            if (e.animationName === "rise" && v === q[1] && !answered) { answered = true; box.querySelector(".mq-msg").textContent = "It got away! The answer was " + q[1] + "."; later(next, 1400); }
+          });
+          arena.appendChild(b);
+        });
+      }
+      next();
+    }
+
+    // 3. True or False: is the shown answer right?
+    function tfMode(qs, title, done) {
+      let i = 0, score = 0;
+      function next() {
+        if (i >= qs.length) return done(score, qs.length);
+        const q = qs[i]; i++;
+        const truth = Math.random() < .5 || q.length < 3;
+        const shown = truth ? q[1] : q[2 + Math.floor(Math.random() * (q.length - 2))];
+        box.innerHTML = top(title, "Card " + i + " of " + qs.length + " · Score " + score) +
+          '<div class="mq-tf"><div class="mq-q">' + esc(q[0]) + '</div><div class="mq-claim">Answer: <b>' + esc(shown) + "</b></div></div>" +
+          '<div class="mq-tf-btns"><button type="button" class="mq-opt c-mint" data-v="1">✔ True</button><button type="button" class="mq-opt c-rose" data-v="0">✘ False</button></div>' +
+          '<p class="note mq-msg" aria-live="polite"></p>';
+        let answered = false;
+        box.querySelectorAll(".mq-tf-btns button").forEach((b) => b.addEventListener("click", () => {
+          if (answered) return; answered = true;
+          const right = (b.dataset.v === "1") === truth;
+          if (right) score++;
+          b.classList.add(right ? "right" : "wrong");
+          box.querySelector(".mq-msg").textContent = right ? "Correct! 🎉" : "Not quite. The answer is " + q[1] + ".";
+          later(next, right ? 800 : 1700);
+        }));
+      }
+      next();
+    }
+
+    // 4. Match It: match 5 questions to their answers, 5 boards
+    function matchMode(qs, title, done) {
+      let b = 0, score = 0; const boards = [];
+      for (let k = 0; k < qs.length; k += 5) boards.push(qs.slice(k, k + 5));
+      function board() {
+        if (b >= boards.length) return done(score, qs.length);
+        const set = boards[b]; b++;
+        const ans = shuffle(set.map((q, k) => ({ k, a: q[1] })));
+        box.innerHTML = top(title, "Board " + b + " of " + boards.length + " · Matched " + score) +
+          '<p class="note">Tap a question, then tap its answer.</p><div class="mq-match"><div class="mq-col">' +
+          set.map((q, k) => '<button type="button" class="mq-card mq-left" data-k="' + k + '">' + esc(q[0]) + "</button>").join("") +
+          '</div><div class="mq-col">' + ans.map((x, k) => '<button type="button" class="mq-card mq-right ' + COLOURS[k % COLOURS.length] + '" data-k="' + x.k + '">' + esc(x.a) + "</button>").join("") +
+          '</div></div><p class="note mq-msg" aria-live="polite"></p>';
+        let pick = null, left = set.length;
+        box.querySelectorAll(".mq-left").forEach((el) => el.addEventListener("click", () => {
+          if (el.disabled) return;
+          box.querySelectorAll(".mq-left").forEach((x) => x.classList.remove("sel")); el.classList.add("sel"); pick = el;
+        }));
+        box.querySelectorAll(".mq-right").forEach((el) => el.addEventListener("click", () => {
+          if (!pick || el.disabled) return;
+          const sameAns = set[Number(pick.dataset.k)][1] === el.textContent;
+          if (el.dataset.k === pick.dataset.k || sameAns) {
+            score++; left--; [pick, el].forEach((x) => { x.disabled = true; x.classList.add("right"); x.classList.remove("sel"); }); pick = null;
+            box.querySelector(".mq-msg").textContent = "Matched! ✨";
+            if (!left) later(board, 900);
+          } else { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); box.querySelector(".mq-msg").textContent = "Try again!"; }
+        }));
+      }
+      board();
+    }
+
+    // 5. Treasure Path: each right answer moves the boat one step to the island
+    function pathMode(qs, title, done) {
+      let pos = 0;
+      const steps = qs.length;
+      const header = (i, score) => '<div class="mq-path">' + Array.from({ length: steps }, (_, k) =>
+        '<span class="' + (k < score ? "on" : "") + '">' + (k === score ? "⛵" : "") + "</span>").join("") + '<span class="isle">🏝️</span></div>';
+      void pos;
+      quizMode(qs, title, done, { header, label: (i, s) => "Step " + s + " of " + steps + " · Question " + i, praise: () => "Sail on! ⛵" });
+    }
+
+    // 6. Speed Run: 12 seconds per question
+    function speedMode(qs, title, done) {
+      let t = null;
+      quizMode(qs, title, (s, n) => { clearInterval(t); done(s, n); }, {
+        header: () => '<div class="mq-timer"><span></span></div>',
+        label: (i, s) => "⚡ Question " + i + " of " + qs.length + " · Score " + s,
+        onShow: (answer) => {
+          clearInterval(t); let left = 120; const bar = box.querySelector(".mq-timer span");
+          t = setInterval(() => { left--; if (bar) bar.style.width = (left / 1.2) + "%"; if (left <= 0) { clearInterval(t); answer(null); } }, 100);
+        },
+        onAnswer: () => clearInterval(t),
+        praise: (s) => "Fast and right! 🔥 Score " + s
+      });
     }
 
     menu();

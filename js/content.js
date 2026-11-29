@@ -107,10 +107,10 @@ window.LMS_CONTENT = [
   { id: 50, title: "Word match: opposites", type: "games", grade: 2, medium: "en", syllabus: "edexcel", subject: "English", game: "word-match", about: "Match each word with its opposite." },
 
   // Maths Quest games, one per grade, questions in js/maths-quiz.js
-  { id: 406, title: "Maths Quest: Grade 6", type: "games", grade: 6, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "Quiz questions from every Grade 6 Maths lesson. Pick a lesson or play them all." },
-  { id: 407, title: "Maths Quest: Grade 7", type: "games", grade: 7, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "Quiz questions from every Grade 7 Maths lesson. Pick a lesson or play them all." },
-  { id: 408, title: "Maths Quest: Grade 8", type: "games", grade: 8, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "Quiz questions from every Grade 8 Maths lesson. Pick a lesson or play them all." },
-  { id: 409, title: "Maths Quest: Grade 9", type: "games", grade: 9, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "Quiz questions from every Grade 9 Maths lesson. Pick a lesson or play them all." },
+  { id: 406, title: "Maths Quest: Grade 6", type: "games", grade: 6, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "A different game for every Grade 6 Maths lesson, with 25 questions each." },
+  { id: 407, title: "Maths Quest: Grade 7", type: "games", grade: 7, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "A different game for every Grade 7 Maths lesson, with 25 questions each." },
+  { id: 408, title: "Maths Quest: Grade 8", type: "games", grade: 8, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "A different game for every Grade 8 Maths lesson, with 25 questions each." },
+  { id: 409, title: "Maths Quest: Grade 9", type: "games", grade: 9, medium: "en", syllabus: "local", subject: "Mathematics", game: "maths-quest", about: "A different game for every Grade 9 Maths lesson, with 25 questions each." },
 
   // Grade 6 Mathematics short notes, one PDF per lesson
   { id: 51, title: "Short note", type: "short", grade: 6, medium: "en", syllabus: "local", subject: "Mathematics", lesson: 1, file: "files/Local/English Medium/Grade 6/Mathematics/Short Notes/01-whole-numbers.pdf", about: "Lesson 1: Whole Numbers. PDF to open or download." },
