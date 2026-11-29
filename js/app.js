@@ -58,6 +58,10 @@
 
   const gradeInfo = (g) => S.grades.find((x) => x.grade === g);
   const typeInfo = (t) => S.types.find((x) => x.id === t);
+  // Grade 1 (Local) shows only fun things: games, story videos, worksheets and papers.
+  const G1_TYPES = ["games", "videos", "worksheets", "papers"];
+  const isG1 = (g) => Number(g) === 1 && state.path && state.path.syl === "local";
+  const typesFor = (g) => isG1(g) ? G1_TYPES.map(typeInfo) : S.types.filter((t) => t.id !== "worksheets");
   const sylInfo = (id) => S.syllabuses.find((x) => x.id === id);
   const mediumLabel = (m) => (S.mediums.find((x) => x.id === m) || {}).label || m;
   const pathKey = (p) => p.syl + (p.syl === "local" ? "-" + p.medium : "");
@@ -143,6 +147,7 @@
       '<circle cx="47" cy="29" r="3.2" fill="var(--rose)" ' + K + '/><circle cx="53" cy="35" r="3.2" fill="var(--butter)" ' + K + '/>' + FACE(32, 30, .85, 5) +
       SPARK(32, 8, 4.5, "var(--accent)") + "</svg>"
   };
+  ICONS.worksheets = ICONS.tutes;
   const SHIP = // a smiling little boat for the syllabus cards
     '<svg viewBox="0 0 80 70" aria-hidden="true"><path d="M40 6v36" ' + K + '/><path d="M42 9c12 6 20 18 22 31H42z" fill="var(--cream)" ' + K + '/>' +
     '<path d="M38 15c-9 6-15 15-17 25h17z" fill="var(--cream)" ' + K + '/><path d="M40 4l12 4-12 4" fill="var(--accent)" ' + K + '/>' +
@@ -339,6 +344,7 @@
     placeBalloon(g, true);
     lastGrade = g;
     const show = () => {
+      $("sheet").classList.toggle("g1", isG1(g));
       if (t) renderList(g, sIdx, t);
       else if (sIdx != null) renderPlaces(g, sIdx);
       else renderSubjects(g);
@@ -398,7 +404,7 @@
     crumbs([{ label: "Map", hash: base() }, { label: "Grade " + g, hash: base() + "-g" + g }, { label: name }]);
     const items = itemsFor(g, s.en);
     $("sheetBody").innerHTML = heroHtml(g, '<p class="hero-subject' + siClass(name) + '">' + esc(name) + "</p>") +
-      '<div class="places">' + S.types.map((t) => {
+      '<div class="places' + (isG1(g) ? " g1-places" : "") + '">' + typesFor(g).map((t) => {
         const n = items.filter((r) => r.type === t.id).length;
         return '<a class="place c-' + t.colour + (n ? "" : " none") + '" href="#' + base() + "-g" + g + "-s" + sIdx + "-" + t.id + '">' +
           '<span class="count">' + n + "</span>" + ICONS[t.id] +
@@ -417,7 +423,7 @@
     const items = itemsFor(g, s.en).filter((r) => r.type === t)
       .sort((a, b) => (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title));
     const byTerm = t === "papers" && state.path && state.path.syl === "local";
-    const lessons = (t === "games" || byTerm) ? [] : lessonsFor(state.path, g, s.en);
+    const lessons = ((t === "games" && !items.some((r) => r.lesson)) || byTerm) ? [] : lessonsFor(state.path, g, s.en);
     let body;
     if (byTerm) {
       // Local past papers are grouped by school term instead of by lesson
@@ -535,6 +541,7 @@
     }
     const subj = r.subject ? subjectNameByEn(r.subject, r) : "";
     const card = $("modalCard");
+    card.classList.toggle("g1", Number(r.grade) === 1 && r.syllabus === "local");
     const head =
       '<button class="icon-btn modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>' +
       '<h2 class="' + siClass(r.title).trim() + '">' + esc(r.title) + "</h2>" +
@@ -542,7 +549,7 @@
       " · " + esc(pathName({ syl: r.syllabus, medium: r.medium })) +
       (r.about ? "<br>" + esc(r.about) : "") + "</p>";
 
-    if (r.type === "games") {
+    if (r.type === "games" || (r.type === "videos" && r.game)) {
       card.innerHTML = head + '<div id="gameBox"></div>';
       const game = window.LMS_GAMES && window.LMS_GAMES[r.game];
       if (game) stopGame = game($("gameBox"), r, { addStars: (n) => addStars(n, "Well played! +" + n + " stars") });

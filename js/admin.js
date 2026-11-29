@@ -22,7 +22,7 @@
   const typeInfo = (t) => S.types.find((x) => x.id === t) || { label: t, colour: "sky" };
   const gradeColour = (g) => (S.grades.find((x) => x.grade === g) || {}).colour || "sky";
   const label = (list, id) => (list.find((x) => x.id === id) || {}).label || id;
-  const FILE_TYPES = ["papers", "tutes", "notes", "short"];
+  const FILE_TYPES = ["papers", "tutes", "notes", "short", "worksheets"];
 
   /* ---------- Load and save ---------- */
   function load() {
@@ -233,7 +233,7 @@
   }
 
   // The folder for a file: files / Syllabus / Medium (Local only) / Grade / Subject / Type
-  const TYPE_DIR = { papers: "Past Papers", tutes: "Tutes", notes: "Notes", short: "Short Notes", videos: "Videos", games: "Games" };
+  const TYPE_DIR = { papers: "Past Papers", tutes: "Tutes", notes: "Notes", short: "Short Notes", videos: "Videos", games: "Games", worksheets: "Worksheets" };
   function folderFor() {
     const syl = S.syllabuses.find((x) => x.id === $("iSyllabus").value) || { label: "", mediums: [] };
     const parts = ["files", syl.label];
@@ -274,7 +274,7 @@
     };
     if ($("iYear").value) r.year = Number($("iYear").value);
     if ($("iLesson").value && t === "papers" && $("iSyllabus").value === "local") r.term = Number($("iLesson").value);
-    else if ($("iLesson").value && t !== "games") r.lesson = Number($("iLesson").value);
+    else if ($("iLesson").value && (t !== "games" || /^g1-/.test($("iGame").value))) r.lesson = Number($("iLesson").value);
     if (FILE_TYPES.includes(t)) r.file = $("iFile").value.trim();
     if (t === "papers" && $("iAnswers").value.trim()) r.answers = $("iAnswers").value.trim();
     if (t === "videos") { if ($("iIsPlaylist").checked) r.playlist = $("iVideo").value.trim(); else r.video = $("iVideo").value.trim(); }
@@ -284,6 +284,7 @@
     if (editingId != null) {
       const old = items.find((x) => x.id === editingId);
       if (old && old.pairs) r.pairs = old.pairs; // keep custom word pairs
+      if (old && old.game && t === "videos") r.game = old.game; // Grade 1 story videos
       items = items.map((x) => (x.id === editingId ? r : x));
     } else items.push(r);
     save();

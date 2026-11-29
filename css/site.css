@@ -615,3 +615,88 @@ body::before { /* paints the phone status-bar strip */
 .mp-btn:hover { background: #2d2742; color: #fff; }
 .mp-btn.ans { background: #fffdf4; }
 @media (max-width: 420px) { .mp-grid { grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 8px 12px; } .mp-btn { font-size: .78rem; padding: 6px 2px; } .mp-btns { flex-direction: column; } }
+
+/* ---------- Grade 1: big, round, bright and playful ---------- */
+.sheet.g1, .modal-card.g1 { --font-display: "Baloo 2", "Noto Sans Sinhala", sans-serif; }
+.sheet.g1 .place b, .sheet.g1 .lesson-name, .sheet.g1 h2, .modal-card.g1 h2 { font-family: "Baloo 2", "Noto Sans Sinhala", sans-serif; }
+.sheet.g1 .lesson-name { font-size: 1.15rem; font-weight: 700; }
+.sheet.g1 .lesson { border-radius: 22px; border-width: 3px; }
+.sheet.g1 .lesson:nth-child(6n+1) { background: #fff0f6; } .sheet.g1 .lesson:nth-child(6n+2) { background: #eef7ff; } .sheet.g1 .lesson:nth-child(6n+3) { background: #ecfbf3; }
+.sheet.g1 .lesson:nth-child(6n+4) { background: #fff8e1; } .sheet.g1 .lesson:nth-child(6n+5) { background: #f3efff; } .sheet.g1 .lesson:nth-child(6n) { background: #fff1e6; }
+.sheet.g1 .res { border-radius: 20px; }
+.g1-places .place { border-radius: 28px; }
+.g1-places .place b { font-size: 1.35rem; }
+.g1 { font-family: "Baloo 2", "Noto Sans Sinhala", sans-serif; }
+.k-pink { background: #ffd6e7; } .k-sky { background: #d4ecff; } .k-mint { background: #d3f5e3; } .k-sun { background: #fff0b3; } .k-lilac { background: #e6dcff; } .k-peach { background: #ffe0cc; }
+.g1 .k-head { display: flex; align-items: center; gap: 12px; justify-content: center; font-size: 1.6rem; }
+.g1 .k-big { font-size: 3rem; animation: k-bob 2s ease-in-out infinite; }
+.g1 .k-note { text-align: center; font-size: 1.2rem; font-weight: 600; margin: 6px 0 12px; }
+.g1 .k-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.g1 .k-act { border: 3px solid #33264d; border-radius: 26px; padding: 14px 8px; font: 700 1.15rem "Baloo 2", "Noto Sans Sinhala", sans-serif; color: #33264d; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 5px 0 #33264d; transition: transform .1s; }
+.g1 .k-act span { font-size: 2.6rem; }
+.g1 .k-act:hover { transform: translateY(-3px) rotate(-1deg); }
+.g1 .k-act:active { transform: translateY(3px); box-shadow: 0 2px 0 #33264d; }
+.g1 .k-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 1.1rem; }
+.g1 .k-home { border: 2.5px solid #33264d; background: #fff; border-radius: 50%; width: 40px; height: 40px; font-size: 1rem; cursor: pointer; }
+.g1 .k-dots { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.g1 .k-dots i { width: 12px; height: 12px; border-radius: 50%; background: #e6dcff; border: 2px solid #33264d; }
+.g1 .k-dots i.on { background: #ffcf3f; }
+.g1 .k-ask { text-align: center; font-size: 1.5rem; font-weight: 700; }
+.g1 .k-ask b { color: #e0457b; font-size: 1.8rem; }
+.g1 .k-say { border: none; background: #fff0b3; border-radius: 50%; width: 44px; height: 44px; font-size: 1.3rem; cursor: pointer; vertical-align: middle; }
+.g1 .k-hint { text-align: center; margin: 0; color: #6a5c85; font-size: 1.05rem; }
+.g1 .k-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px auto; max-width: 420px; }
+.g1 .k-tile { border: 3px solid #33264d; border-radius: 28px; font-size: 3.6rem; padding: 12px 0; cursor: pointer; box-shadow: 0 5px 0 #33264d; font-family: "Noto Color Emoji", "Baloo 2", "Noto Sans Sinhala", sans-serif; }
+.g1 .right { outline: 5px solid #3ccf7f; animation: k-jump .5s; }
+.g1 .shake { animation: k-shake .4s; }
+.g1 .k-msg { text-align: center; font-size: 1.4rem; font-weight: 800; min-height: 2rem; margin: 6px 0; }
+.g1 .k-msg.yay { color: #1d9e5c; animation: k-jump .5s; } .g1 .k-msg.oops { color: #e0457b; }
+.g1 .k-mem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 520px; margin: 0 auto; }
+.g1 .k-card { aspect-ratio: 1; border: 3px solid #33264d; border-radius: 20px; background: #e6dcff; cursor: pointer; position: relative; font: 700 1rem "Baloo 2", "Noto Sans Sinhala", sans-serif; padding: 4px; }
+.g1 .k-card .f { font-size: 2rem; } .g1 .k-card .b { display: none; } .g1 .k-card .b.pic { font-size: 2.6rem; }
+.g1 .k-card.open { background: #fff; animation: k-flip .3s; } .g1 .k-card.open .f { display: none; } .g1 .k-card.open .b { display: block; }
+.g1 .k-air { position: relative; height: 300px; border-radius: 24px; background: linear-gradient(#bfe3ff, #eaf6ff); overflow: hidden; margin-top: 8px; }
+.g1 .k-balloon { position: absolute; bottom: -120px; width: 22%; max-width: 110px; aspect-ratio: .8; border-radius: 50% 50% 46% 46%; border: 3px solid #33264d; cursor: pointer; font-size: 2.4rem; animation: k-rise 7s linear infinite; }
+.g1 .k-balloon::after { content: ""; position: absolute; left: 50%; bottom: -26px; width: 2px; height: 24px; background: #33264d; }
+.g1 .k-balloon.popped { animation: k-pop .4s forwards; }
+.g1 .k-q { text-align: center; font-size: 1.6rem; font-weight: 700; margin: 8px 0; line-height: 1.4; word-break: break-word; }
+.g1 .k-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 520px; margin: 0 auto; }
+.g1 .k-opt { border: 3px solid #33264d; border-radius: 24px; font: 800 1.5rem "Baloo 2", "Noto Sans Sinhala", "Noto Color Emoji", sans-serif; padding: 14px 6px; cursor: pointer; box-shadow: 0 5px 0 #33264d; color: #33264d; }
+.g1 .k-item { text-align: center; font-size: 5rem; animation: k-bob 1.6s ease-in-out infinite; }
+.g1 .k-item.drop { animation: k-pop .5s forwards; }
+.g1 .k-baskets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.g1 .k-basket { border: 3px solid #33264d; border-radius: 26px; font: 800 1.25rem "Baloo 2", "Noto Sans Sinhala", sans-serif; padding: 18px 6px; cursor: pointer; box-shadow: 0 5px 0 #33264d; color: #33264d; }
+.g1 .k-win { text-align: center; padding: 16px; }
+.g1 .k-win b { font-size: 2.2rem; display: block; }
+.g1 .k-win p { font-size: 1.3rem; }
+.g1 .k-confetti { font-size: 2.6rem; animation: k-jump 1s infinite; }
+.g1 .k-stars { font-size: 3rem; letter-spacing: 6px; }
+.g1 .k-btn { border: 3px solid #33264d; border-radius: 999px; padding: 10px 20px; font: 800 1.1rem "Baloo 2", "Noto Sans Sinhala", sans-serif; cursor: pointer; box-shadow: 0 4px 0 #33264d; color: #33264d; }
+.g1 .k-stage { border: 4px solid #33264d; border-radius: 28px; overflow: hidden; position: relative; }
+.g1 .k-scene { height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; padding: 10px; transition: background .4s; }
+.g1 .k-emoji { font-size: 7rem; line-height: 1.1; }
+.g1 .k-word { font-size: 2.2rem; font-weight: 800; animation: k-up .6s .3s both; }
+.g1 .k-sub { font-size: 1.2rem; color: #5b4d78; animation: k-up .6s .6s both; }
+.g1 .k-deco { position: absolute; top: 14px; right: 20px; font-size: 2rem; animation: k-bob 1.5s infinite; }
+.g1 .k-bar { height: 10px; background: #fff; } .g1 .k-bar span { display: block; height: 100%; background: #ffcf3f; transition: width .4s; }
+.g1 .k-ctrl { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.k-in-pop { animation: k-popin .7s both, k-bob 2.4s 1s ease-in-out infinite; } .k-in-slide { animation: k-slide .7s both, k-bob 2.4s 1s ease-in-out infinite; }
+.k-in-spin { animation: k-spin .8s both, k-bob 2.4s 1s ease-in-out infinite; } .k-in-drop { animation: k-drop .8s both, k-bob 2.4s 1s ease-in-out infinite; }
+@keyframes k-bob { 50% { transform: translateY(-8px); } }
+@keyframes k-jump { 30% { transform: scale(1.12); } 60% { transform: scale(.96); } }
+@keyframes k-shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes k-flip { from { transform: rotateY(90deg); } }
+@keyframes k-rise { from { bottom: -120px; } to { bottom: 110%; } }
+@keyframes k-pop { to { transform: scale(1.6); opacity: 0; } }
+@keyframes k-up { from { opacity: 0; transform: translateY(20px); } }
+@keyframes k-popin { from { transform: scale(0); } 70% { transform: scale(1.2); } }
+@keyframes k-slide { from { transform: translateX(-120%); } }
+@keyframes k-spin { from { transform: rotate(-360deg) scale(0); } }
+@keyframes k-drop { from { transform: translateY(-200px); } 70% { transform: translateY(10px); } }
+@media (max-width: 480px) {
+  .g1 .k-tile { font-size: 2.8rem; } .g1 .k-q { font-size: 1.3rem; } .g1 .k-opt { font-size: 1.2rem; }
+  .g1 .k-mem { gap: 6px; } .g1 .k-card { font-size: .8rem; } .g1 .k-card .b.pic { font-size: 2rem; }
+  .g1 .k-scene { height: 280px; } .g1 .k-emoji { font-size: 5.5rem; } .g1 .k-word { font-size: 1.7rem; }
+  .g1 .k-balloon { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .g1 *, .k-in-pop, .k-in-slide, .k-in-spin, .k-in-drop { animation-duration: .01s !important; animation-iteration-count: 1 !important; } .g1 .k-balloon { animation: none; bottom: 20%; } }

@@ -59,7 +59,9 @@ window.LMS_SETTINGS = {
     { id: "notes",  label: "Notes",       si: "සටහන්",              place: "Notes Library",    colour: "lilac"  },
     { id: "short",  label: "Short Notes", si: "කෙටි සටහන්",          place: "Quick-Note Kites", colour: "butter" },
     { id: "videos", label: "Videos",      si: "වීඩියෝ",              place: "Movie Tent",       colour: "rose"   },
-    { id: "games",  label: "Games",       si: "ක්‍රීඩා",              place: "Game Carnival",    colour: "peach"  }
+    { id: "games",  label: "Games",       si: "ක්‍රීඩා",              place: "Game Carnival",    colour: "peach"  },
+    // Worksheets are used for Grade 1 (printable activity sheets, one per lesson)
+    { id: "worksheets", label: "Worksheets", si: "වැඩ පත්‍රිකා",      place: "Worksheet Garden", colour: "mint"   }
   ],
 
   /* ---------- Mediums (only the Local syllabus has a Sinhala medium) ----------
