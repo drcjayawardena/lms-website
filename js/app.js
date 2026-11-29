@@ -84,6 +84,13 @@
   const isSi = () => !!(state.path && state.path.medium === "si");
   const typeLabel = (t) => (isSi() && t.si ? t.si : t.label);
   const isPlaylist = (r) => r.type === "videos" && "playlist" in r;
+  // Lesson names from js/lessons.js (Local syllabus, by medium, grade and subject)
+  function lessonsFor(p, g, subjectEn) {
+    const L = window.LMS_LESSONS || {};
+    const bySyl = L[p.syl] || {};
+    const byMed = bySyl[p.medium] || bySyl.en || {};
+    return ((byMed[g] || {})[subjectEn]) || [];
+  }
   const subjectNameByEn = (en, r) => {
     if (r.medium !== "si") return en;
     const band = bandFor(r.syllabus, r.grade);
@@ -408,10 +415,31 @@
       { label: name, hash: base() + "-g" + g + "-s" + sIdx }, { label: typeLabel(info) }]);
     const items = itemsFor(g, s.en).filter((r) => r.type === t)
       .sort((a, b) => (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title));
+    const lessons = t === "games" ? [] : lessonsFor(state.path, g, s.en);
+    let body;
+    if (lessons.length) {
+      // One block per lesson, in textbook order. Items with no lesson go last.
+      const LW = isSi() ? "පාඩම" : "Lesson";
+      body = '<p class="lesson-note">' + (isSi() ? "පාඩම " + lessons.length + " ක් · පාඩමක් තෝරන්න" : lessons.length + " lessons · tap a lesson to open it") + "</p>" +
+        '<div class="lessons">' + lessons.map((ln, i) => {
+          const mine = items.filter((r) => Number(r.lesson) === i + 1);
+          return '<details class="lesson' + (mine.length ? " has" : "") + '"' + (mine.length ? " open" : "") + "><summary>" +
+            '<span class="lesson-no">' + (i + 1) + "</span>" +
+            '<span class="lesson-name' + siClass(ln) + '">' + esc(ln) + "</span>" +
+            '<span class="lesson-count">' + (mine.length ? mine.length : (isSi() ? "ළඟදීම" : "Soon")) + "</span></summary>" +
+            (mine.length ? '<div class="list">' + mine.map(resourceCard).join("") + "</div>"
+              : '<p class="lesson-empty">' + (isSi() ? "මෙම පාඩමට තවම කිසිවක් නැත." : "Nothing for this lesson yet. Check back soon!") + "</p>") +
+            "</details>";
+        }).join("") + "</div>";
+      const other = items.filter((r) => !(Number(r.lesson) >= 1 && Number(r.lesson) <= lessons.length));
+      if (other.length) body += '<h3 class="section-title">' + (isSi() ? "සියලු පාඩම්" : "Whole subject") + '</h3><div class="list">' + other.map(resourceCard).join("") + "</div>";
+      void LW;
+    } else {
+      body = items.length ? '<div class="list">' + items.map(resourceCard).join("") + "</div>" : emptyState();
+    }
     $("sheetBody").innerHTML =
       '<div class="list-head c-' + info.colour + '"><span class="res-icon" style="width:64px;height:64px">' + ICONS[t] + "</span><div>" +
-        '<h2 id="sheetTitle"' + (isSi() ? ' class="si"' : "") + '>' + esc(typeLabel(info)) + '</h2><p><span class="' + siClass(name).trim() + '">' + esc(name) + "</span> · Grade " + g + " · " + esc(info.place) + "</p></div></div>" +
-      (items.length ? '<div class="list">' + items.map(resourceCard).join("") + "</div>" : emptyState());
+        '<h2 id="sheetTitle"' + (isSi() ? ' class="si"' : "") + '>' + esc(typeLabel(info)) + '</h2><p><span class="' + siClass(name).trim() + '">' + esc(name) + "</span> · Grade " + g + " · " + esc(info.place) + "</p></div></div>" + body;
     bindCards($("sheetBody"));
     $("sheetBody").scrollTop = 0;
   }

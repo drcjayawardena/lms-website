@@ -526,3 +526,47 @@ body::before { /* paints the phone status-bar strip */
 .wa-float:hover .wa-tip, .wa-float:focus-visible .wa-tip { opacity: 1; }
 @keyframes wa-pop { 0%, 85%, 100% { transform: scale(1); } 92% { transform: scale(1.12) rotate(-8deg); } }
 @media (max-width: 640px) { .wa-float { width: 52px; height: 52px; } .wa-float svg { width: 26px; height: 26px; } .footer-bottom { padding-bottom: 80px; } }
+
+/* ---------- Lessons inside Past Papers, Tutes, Notes, Short Notes, Videos ---------- */
+.lesson-note { margin: 0 0 12px; color: var(--ink-soft); font-size: .92rem; }
+.lessons { display: flex; flex-direction: column; gap: 10px; }
+.lesson { background: var(--paper); border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
+.lesson.has { border-color: var(--ink); }
+.lesson summary {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; list-style: none;
+}
+.lesson summary::-webkit-details-marker { display: none; }
+.lesson summary::after { content: "›"; margin-left: 4px; font-size: 1.3rem; color: var(--ink-soft); transition: transform .15s; }
+.lesson[open] summary::after { transform: rotate(90deg); }
+.lesson-no {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sea); color: var(--ink); font-family: var(--font-display); font-weight: 800;
+}
+.lesson.has .lesson-no { background: var(--ink); color: var(--paper); }
+.lesson-name { flex: 1; min-width: 0; font-weight: 600; line-height: 1.35; }
+.lesson-count { flex: none; font-size: .8rem; font-weight: 600; color: var(--ink-soft); background: var(--paper-2); border-radius: 999px; padding: 2px 10px; }
+.lesson.has .lesson-count { background: var(--butter); color: var(--on-pastel); }
+.lesson > .list, .lesson-empty { padding: 0 14px 14px; margin: 0; }
+.lesson-empty { color: var(--ink-soft); font-size: .9rem; }
+
+/* ---------- Calmer home page: one soft base, colour only as accents ---------- */
+.choices:not(.two) .choice {
+  background: var(--paper); border-color: var(--ink); box-shadow: 0 5px 0 var(--ink);
+  position: relative; overflow: hidden;
+}
+.choices:not(.two) .choice::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; background: var(--c);
+}
+.choices:not(.two) .choice svg { background: var(--c); border-radius: 20px; padding: 6px 8px; }
+.choices.two .choice { background: var(--paper); }
+.choices.two .choice .glyph { background: var(--c); }
+.quest { background: var(--paper); box-shadow: 0 5px 0 var(--on-pastel); }
+.quest-pic { background: var(--butter); border-radius: 50%; display: grid; place-items: center; width: 150px; height: 150px; }
+.quest-pic svg { width: 120px; height: 120px; }
+.a-badge { background: var(--paper); color: var(--accent); border-color: var(--accent); }
+.a-badge:nth-child(odd) { background: #FFF4EC; }
+@media (max-width: 640px) {
+  .quest-pic { width: 120px; height: 120px; }
+  .quest-pic svg { width: 96px; height: 96px; }
+  .choices:not(.two) .choice svg { padding: 4px 6px; }
+}

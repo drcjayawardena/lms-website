@@ -174,6 +174,7 @@
       if (![...$("iSubject").options].some((o) => o.value === r.subject)) $("iSubject").insertAdjacentHTML("beforeend", opt(r.subject, r.subject));
       $("iSubject").value = r.subject;
     }
+    fillLessons(r && r.lesson ? r.lesson : "");
   }
 
   // Subjects for the chosen syllabus and grade, from settings.js
@@ -184,6 +185,17 @@
     const keep = $("iSubject").value;
     $("iSubject").innerHTML = band ? band.subjects.map((s) => opt(s[0], s[0])).join("") : "";
     if ([...$("iSubject").options].some((o) => o.value === keep)) $("iSubject").value = keep;
+    fillLessons();
+  }
+  // Lessons for the chosen syllabus, medium, grade and subject, from lessons.js
+  function fillLessons(want) {
+    const L = (window.LMS_LESSONS || {})[$("iSyllabus").value] || {};
+    const list = ((L[$("iMedium").value] || L.en || {})[$("iGrade").value] || {})[$("iSubject").value] || [];
+    const keep = want != null ? String(want) : $("iLesson").value;
+    $("iLesson").innerHTML = opt("", list.length ? "Whole subject (no lesson)" : "No lessons listed") +
+      list.map((n, i) => opt(String(i + 1), (i + 1) + ". " + n)).join("");
+    $("iLesson").value = [...$("iLesson").options].some((o) => o.value === keep) ? keep : "";
+    $("iLesson").disabled = !list.length || $("iType").value === "games";
   }
   // Only syllabuses with more than one medium (Local) can pick Sinhala
   function fillMediums() {
@@ -250,6 +262,7 @@
       subject: $("iSubject").value
     };
     if ($("iYear").value) r.year = Number($("iYear").value);
+    if ($("iLesson").value && t !== "games") r.lesson = Number($("iLesson").value);
     if (FILE_TYPES.includes(t)) r.file = $("iFile").value.trim();
     if (t === "videos") { if ($("iIsPlaylist").checked) r.playlist = $("iVideo").value.trim(); else r.video = $("iVideo").value.trim(); }
     if (t === "games") { r.game = $("iGame").value; if (r.game === "balloon-sums") r.level = Number($("iLevel").value); }
@@ -268,7 +281,7 @@
   $("cancelEdit").addEventListener("click", () => { editingId = null; show("content"); });
 
   /* ---------- Publish ---------- */
-  const ORDER = ["id", "title", "type", "grade", "medium", "syllabus", "subject", "year", "file", "video", "playlist", "game", "level", "pairs", "about"];
+  const ORDER = ["id", "title", "type", "grade", "medium", "syllabus", "subject", "lesson", "year", "file", "video", "playlist", "game", "level", "pairs", "about"];
   function buildExport() {
     const line = (r) => "  { " + ORDER.filter((k) => r[k] !== undefined && (r[k] !== "" || k === "playlist"))
       .map((k) => k + ": " + JSON.stringify(r[k])).join(", ") + " }";
