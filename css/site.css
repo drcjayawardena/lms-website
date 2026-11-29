@@ -39,6 +39,14 @@ body::before { /* paints the phone status-bar strip */
 .stars.bump { animation: bump .5s ease; }
 @keyframes bump { 40% { transform: scale(1.25) rotate(-6deg); } }
 
+.home-btn {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  background: var(--mint); color: var(--on-pastel); border: 2px solid var(--on-pastel);
+  border-radius: 999px; padding: 5px 14px 5px 10px; font-weight: 600; text-decoration: none;
+}
+.home-btn svg { width: 22px; height: 22px; }
+.home-btn:hover { transform: translateY(-1px); }
+
 @media (max-width: 640px) {
   .topbar-inner { flex-wrap: wrap; }
   .brand-name { font-size: 1.1rem; }
@@ -430,3 +438,64 @@ body::before { /* paints the phone status-bar strip */
 .subject b.si { font-family: var(--font-si); }
 .subject small { font-size: .8rem; }
 .subject.none { opacity: .6; }
+
+/* ---------- O/L Quest (home page) ---------- */
+.quest {
+  margin-top: 28px; display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center;
+  background: linear-gradient(135deg, var(--butter), var(--rose));
+  border: 2px solid var(--on-pastel); border-radius: 28px; padding: 26px 28px;
+  box-shadow: 0 6px 0 var(--on-pastel); color: var(--on-pastel);
+}
+.quest-pic svg { width: 150px; height: 150px; display: block; animation: wiggle 3s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes wiggle { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-4px); } }
+.quest-kicker { margin: 0; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; color: var(--accent); }
+.quest h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin: 2px 0 6px; }
+.quest-text > p:not(.quest-kicker) { margin: 0; max-width: 56ch; }
+.a-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 18px; }
+.a-badge {
+  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--c); border: 2px solid var(--on-pastel); font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;
+  animation: hop 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * .12s);
+}
+@keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
+.quest-go { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 640px) {
+  .quest { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 22px 18px; }
+  .quest-pic svg { width: 110px; height: 110px; }
+  .a-row, .quest-go { justify-content: center; }
+  .a-badge { width: 32px; height: 32px; font-size: 1.05rem; }
+  .quest-go .btn { flex: 1 1 100%; }
+}
+
+/* ---------- Phones: compact top bar, cards and quest ---------- */
+@media (max-width: 640px) {
+  .topbar-inner { gap: 8px 10px; }
+  .home-btn { padding: 6px 8px; margin-left: auto; }
+  .home-btn span { display: none; }
+  .stars { margin-left: 0; }
+  .choice { display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; align-items: center; padding: 14px 16px; }
+  .choice svg { width: 76px; height: 66px; margin: 0; grid-row: span 2; }
+  .choice b { font-size: 1.6rem; }
+  .choice .glyph { grid-row: span 2; }
+  .a-row { gap: 5px; flex-wrap: nowrap; }
+  .a-badge { width: 28px; height: 28px; font-size: .95rem; border-width: 1.5px; }
+}
+@media (max-width: 360px) {
+  .brand-name { font-size: 1rem; }
+  .a-badge { width: 25px; height: 25px; font-size: .85rem; }
+}
+.sheet-home { display: inline-grid; place-items: center; color: var(--ink); text-decoration: none; background: var(--mint); }
+@media (max-width: 400px) {
+  .topbar-inner { gap: 8px; }
+  .brand { gap: 6px; }
+  .brand-mark { width: 24px; height: 29px; }
+  .brand-name { font-size: .98rem; }
+  .stars { padding: 3px 10px 3px 5px; font-size: 1rem; }
+  .stars svg { width: 20px; height: 20px; }
+  .home-btn svg { width: 20px; height: 20px; }
+}
+/* Tablets and up: the three syllabus cards always sit in one row */
+@media (min-width: 641px) {
+  .choices:not(.two) { grid-template-columns: repeat(3, 1fr); }
+  .choice b { font-size: clamp(1.5rem, 3vw, 2rem); }
+}

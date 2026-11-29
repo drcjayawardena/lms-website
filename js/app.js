@@ -79,9 +79,9 @@
     return list;
   }
   // Sinhala medium shows Sinhala subject names. Everything else is English.
-  const subjectName = (s, p) => (p && p.medium === "si" ? s.si : s.en);
+  const subjectName = (s) => s.en; // the site shows English text only
   const subjectNameByEn = (en, r) => {
-    if (r.medium !== "si") return en;
+    return en;
     const band = bandFor(r.syllabus, r.grade);
     const hit = band && band.subjects.find((s) => s[0] === en);
     return hit && hit[1] ? hit[1] : en;
@@ -149,6 +149,22 @@
     '<circle cx="40" cy="40" r="21" fill="var(--cream)" stroke="var(--on-pastel)" stroke-width="3.5"/>' + FACE(40, 39, 1.2) + SPARK(70, 20, 5, "var(--butter)") + "</svg>";
   const SUBJECT_COLOURS = ["sky", "mint", "lilac", "butter", "rose", "peach"];
 
+  // The O/L Quest card on the home page (Local syllabus, Grade 11)
+  const TROPHY = '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M28 14h40v22c0 13-9 22-20 22S28 49 28 36z" fill="var(--butter)" ' + K + '/>' +
+    '<path d="M28 20H16c0 12 6 18 14 18M68 20h12c0 12-6 18-14 18" fill="none" ' + K + '/><path d="M42 58h12l3 12H39z" fill="var(--peach)" ' + K + '/>' +
+    '<rect x="30" y="70" width="36" height="12" rx="5" fill="var(--rose)" ' + K + '/>' + FACE(48, 32, 1.3) +
+    SPARK(12, 60, 6, "var(--accent)") + SPARK(86, 56, 5, "var(--sky)") + SPARK(82, 8, 4, "var(--accent)") + "</svg>";
+  function questHtml() {
+    const as = Array.from({ length: 9 }, (_, i) => '<span class="a-badge c-' + SUBJECT_COLOURS[i % SUBJECT_COLOURS.length] + '" style="--i:' + i + '">A</span>').join("");
+    return '<section class="quest" aria-labelledby="questTitle"><div class="quest-pic">' + TROPHY + "</div>" +
+      '<div class="quest-text"><p class="quest-kicker">O/L Quest</p>' +
+      '<h2 id="questTitle">Let\'s make 9 As!</h2>' +
+      "<p>Nine As. Zero panic. Maybe one tiny snack break. Grab a pencil, wake up your brain and let's go A-hunting!</p>" +
+      '<div class="a-row" aria-label="Nine A grades">' + as + "</div>" +
+      '<div class="quest-go"><a class="btn btn-primary" href="#local-si-g11">Start in Sinhala medium</a>' +
+      '<a class="btn" href="#local-en-g11">Start in English medium</a></div></div></section>';
+  }
+
   /* ---------- 4. Steps: syllabus and medium ---------- */
   function stepsBar(active, isLocal) {
     const steps = ["Syllabus"].concat(isLocal ? ["Medium"] : []).concat(["Grade"]);
@@ -160,18 +176,17 @@
     setIntro("Which syllabus do you follow?", "Step 1. Tap your school's syllabus.");
     $("chooser").innerHTML = stepsBar(0, true) + '<div class="choices">' + S.syllabuses.map((s) =>
       '<a class="choice c-' + s.colour + '" href="#' + (s.mediums.length > 1 ? s.id : s.id) + '">' + SHIP +
-      "<b>" + esc(s.label) + "</b><span>" + esc(s.long) + "</span><small>" + esc(s.about) + "</small></a>").join("") + "</div>";
+      "<b>" + esc(s.label) + "</b><span>" + esc(s.long) + "</span></a>").join("") + "</div>" + questHtml();
     showMap(false);
   }
 
   function showMediumStep(syl) {
     const s = sylInfo(syl);
     setIntro("Which medium do you learn in?", "Step 2. " + s.label + " syllabus has two mediums.");
-    const glyph = { si: "අ", en: "Aa" };
+    const glyph = { si: "SI", en: "EN" };
     $("chooser").innerHTML = stepsBar(1, true) + '<div class="choices two">' + s.mediums.map((m) =>
       '<a class="choice medium c-' + (m === "si" ? "rose" : "sky") + '" href="#' + syl + "-" + m + '">' +
-      '<span class="glyph" aria-hidden="true">' + glyph[m] + "</span><b>" + esc(mediumLabel(m)) + "</b>" +
-      "<small>" + (m === "si" ? "Subjects are shown in Sinhala." : "Subjects are shown in English.") + "</small></a>").join("") +
+      '<span class="glyph" aria-hidden="true">' + glyph[m] + "</span><b>" + esc(mediumLabel(m)) + "</b></a>").join("") +
       '</div><p class="back-link"><a href="#start">‹ Pick a different syllabus</a></p>';
     showMap(false);
   }
@@ -183,7 +198,6 @@
     $("chooser").hidden = on;
     $("world").hidden = !on;
     $("pathBar").hidden = !on || !state.path;
-    $("newestSection").hidden = !state.path;
     if (on) {
       setIntro("Where shall we fly today?", "Pick your grade island.");
       $("pathValue").textContent = pathName(state.path);
@@ -296,7 +310,7 @@
     }
     state.path = p; store.set("lms-path", p);
     showMap(true);
-    if (shownPath !== pathKey(p)) { shownPath = pathKey(p); renderIslandCounts(); renderNewest(); }
+    if (shownPath !== pathKey(p)) { shownPath = pathKey(p); renderIslandCounts(); }
     layout();
 
     const g = m[2] ? Number(m[2]) : null;
@@ -431,25 +445,6 @@
   function bindCards(root) {
     root.querySelectorAll(".res").forEach((b) =>
       b.addEventListener("click", () => openResource(content.find((r) => String(r.id) === b.dataset.id))));
-  }
-
-  // The three shelves under the map: Lesson Videos, Lesson Playlists, Learning Games
-  const isPlaylist = (r) => r.type === "videos" && "playlist" in r;
-  const SHELVES = [
-    { title: "Lesson Videos", sub: "Watch one lesson at a time", type: "videos", colour: "rose", test: (r) => r.type === "videos" && !isPlaylist(r) },
-    { title: "Lesson Playlists", sub: "Whole topics, one video after another", type: "videos", colour: "lilac", test: isPlaylist },
-    { title: "Learning Games", sub: "Play, practise and earn stars", type: "games", colour: "peach", test: (r) => r.type === "games" }
-  ];
-  function renderNewest() {
-    if (!state.path) return;
-    $("newest").innerHTML = SHELVES.map((sh) => {
-      const items = content.filter((r) => inPath(r, state.path) && sh.test(r)).sort((a, b) => a.grade - b.grade || b.id - a.id).slice(0, 8);
-      return '<section class="shelf c-' + sh.colour + '"><div class="shelf-head"><span class="shelf-icon">' + ICONS[sh.type] + "</span><div><h2>" + sh.title +
-        "</h2><p>" + sh.sub + " · " + esc(pathName(state.path)) + "</p></div></div>" +
-        (items.length ? '<div class="card-row">' + items.map(resourceCard).join("") + "</div>"
-          : '<p class="shelf-empty">Coming soon for this syllabus.</p>') + "</section>";
-    }).join("");
-    bindCards($("newest"));
   }
 
   /* ---------- 7. Viewer pop-up ---------- */

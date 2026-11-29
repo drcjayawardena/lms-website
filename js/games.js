@@ -106,10 +106,10 @@
 
   /* ---------- 2. Word Match (memory cards) ----------
      Add your own pairs in content.js:
-     pairs: [["Cat","පූසා"], ["Dog","බල්ලා"]]                       */
+     pairs: [["Hot","Cold"], ["Big","Small"]]                       */
   const DEFAULT_PAIRS = [
-    ["Cat", "පූසා"], ["Dog", "බල්ලා"], ["Sun", "හිරු"],
-    ["Tree", "ගස"], ["Book", "පොත"], ["Fish", "මාළුවා"]
+    ["Hot", "Cold"], ["Big", "Small"], ["Day", "Night"],
+    ["Happy", "Sad"], ["Fast", "Slow"], ["Up", "Down"]
   ];
 
   function wordMatch(box, item, api) {

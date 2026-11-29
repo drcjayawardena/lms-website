@@ -182,7 +182,7 @@
     const g = Number($("iGrade").value);
     const band = syl && syl.bands.find((b) => g >= b.grades[0] && g <= b.grades[1]);
     const keep = $("iSubject").value;
-    $("iSubject").innerHTML = band ? band.subjects.map((s) => opt(s[0], s[0] + (s[1] ? "  ·  " + s[1] : ""))).join("") : "";
+    $("iSubject").innerHTML = band ? band.subjects.map((s) => opt(s[0], s[0])).join("") : "";
     if ([...$("iSubject").options].some((o) => o.value === keep)) $("iSubject").value = keep;
   }
   // Only syllabuses with more than one medium (Local) can pick Sinhala
