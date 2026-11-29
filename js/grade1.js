@@ -26,10 +26,12 @@
       speechSynthesis.speak(u);
     } catch (e) { /* no speech on this device */ }
   }
-  function load(medium, cb, fail) {
-    if (window.LMS_G1 && window.LMS_G1[medium]) return cb();
+  // Grade 1 data: js/g1/<medium>.js (key "en"); Grade 2 and up: js/g1/<medium>-g<grade>.js (key "en-2")
+  const keyOf = (item) => item.medium + (Number(item.grade) > 1 ? "-" + item.grade : "");
+  function load(key, cb, fail) {
+    if (window.LMS_G1 && window.LMS_G1[key]) return cb();
     const s = document.createElement("script");
-    s.src = "js/g1/" + medium + ".js"; s.onload = cb; s.onerror = fail;
+    s.src = "js/g1/" + key.replace(/-(\d+)$/, "-g$1") + ".js"; s.onload = cb; s.onerror = fail;
     document.head.appendChild(s);
   }
   function withLesson(box, item, run) {
@@ -37,9 +39,9 @@
     box.classList.add("g1");
     box.innerHTML = '<p class="k-note">' + L.loading + "</p>";
     let stop = null, gone = false;
-    load(item.medium, () => {
+    load(keyOf(item), () => {
       if (gone) return;
-      const les = ((window.LMS_G1[item.medium] || {})[item.subject] || [])[Number(item.lesson) - 1];
+      const les = ((window.LMS_G1[keyOf(item)] || {})[item.subject] || [])[Number(item.lesson) - 1];
       if (!les) { box.innerHTML = '<p class="k-note">' + L.soon + "</p>"; return; }
       stop = run(les, L);
     }, () => { box.innerHTML = '<p class="k-note">' + L.soon + "</p>"; });
@@ -83,7 +85,7 @@
 
       // 1. Find it: tap the picture for the word
       function find() {
-        const rounds = shuffle(cards).slice(0, Math.min(8, cards.length)); let i = 0, score = 0;
+        const rounds = shuffle(cards).slice(0, Math.min(item.grade > 1 ? 10 : 8, cards.length)); let i = 0, score = 0;
         function next() {
           if (i >= rounds.length) return win(score, rounds.length);
           const c = rounds[i]; i++; let first = true;
@@ -105,10 +107,10 @@
       }
       // 2. Memory cards: flip two, match picture with word
       function memory() {
-        const set = shuffle(cards).slice(0, 4);
+        const set = shuffle(cards).slice(0, item.grade > 1 ? Math.min(6, cards.length) : 4);
         const deck = shuffle(set.flatMap((c, k) => [{ k, t: c[0], pic: true }, { k, t: c[1] }]));
         let open = [], lock = false, found = 0, moves = 0;
-        box.innerHTML = top(L.memory, 0, 4) + '<p class="k-note">' + L.memQ + '</p><div class="k-mem">' +
+        box.innerHTML = top(L.memory, 0, set.length) + '<p class="k-note">' + L.memQ + '</p><div class="k-mem">' +
           deck.map((d, j) => '<button type="button" class="k-card" data-j="' + j + '"><span class="f">❓</span><span class="b' + (d.pic ? " pic" : "") + '">' + esc(d.t) + "</span></button>").join("") + '</div><p class="k-msg"></p>';
         bindHome();
         box.querySelectorAll(".k-card").forEach((b) => b.addEventListener("click", () => {
@@ -119,13 +121,13 @@
           if (x.d.k === y.d.k && x.d.pic !== y.d.pic) {
             found++; [x.b, y.b].forEach((e) => e.classList.add("right")); cheer(box.querySelector(".k-msg"));
             box.querySelectorAll(".k-dots i").forEach((e, k) => e.classList.toggle("on", k < found));
-            if (found === set.length) later(() => win(moves <= 6 ? 4 : moves <= 9 ? 2 : 1, 4), 900);
+            if (found === set.length) later(() => win(moves <= set.length + 2 ? 4 : moves <= set.length * 2 + 1 ? 2 : 1, 4), 900);
           } else { lock = true; later(() => { x.b.classList.remove("open"); y.b.classList.remove("open"); lock = false; }, 900); }
         }));
       }
       // 3. Balloon pop: pop the balloon with the named picture
       function pop() {
-        const rounds = shuffle(cards).slice(0, Math.min(6, cards.length)); let i = 0, score = 0;
+        const rounds = shuffle(cards).slice(0, Math.min(item.grade > 1 ? 8 : 6, cards.length)); let i = 0, score = 0;
         function next() {
           if (i >= rounds.length) return win(score, rounds.length);
           const c = rounds[i]; i++; let first = true, done = false;

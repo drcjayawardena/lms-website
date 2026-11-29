@@ -60,7 +60,7 @@
   const typeInfo = (t) => S.types.find((x) => x.id === t);
   // Grade 1 (Local) shows only fun things: games, story videos, worksheets and papers.
   const G1_TYPES = ["games", "videos", "worksheets", "papers"];
-  const isG1 = (g) => Number(g) === 1 && state.path && state.path.syl === "local";
+  const isG1 = (g) => Number(g) <= 2 && state.path && state.path.syl === "local";
   const typesFor = (g) => isG1(g) ? G1_TYPES.map(typeInfo) : S.types.filter((t) => t.id !== "worksheets");
   const sylInfo = (id) => S.syllabuses.find((x) => x.id === id);
   const mediumLabel = (m) => (S.mediums.find((x) => x.id === m) || {}).label || m;
@@ -80,7 +80,8 @@
     const list = band ? band.subjects.map((s) => ({ en: s[0], si: s[1] || s[0] })) : [];
     content.filter((r) => inPath(r, p) && r.grade === g && r.subject && !list.some((s) => s.en === r.subject))
       .forEach((r) => { if (!list.some((s) => s.en === r.subject)) list.push({ en: r.subject, si: r.subject }); });
-    return list;
+    // Ravi: no Sinhala subject in English medium Grades 1 to 5
+    return list.filter((s) => !(p.syl === "local" && p.medium === "en" && g <= 5 && s.en === "Sinhala"));
   }
   // Sinhala medium shows Sinhala subject names. Everything else is English.
   // Sinhala medium shows Sinhala subject names. Everything else is English.
@@ -541,7 +542,7 @@
     }
     const subj = r.subject ? subjectNameByEn(r.subject, r) : "";
     const card = $("modalCard");
-    card.classList.toggle("g1", Number(r.grade) === 1 && r.syllabus === "local");
+    card.classList.toggle("g1", Number(r.grade) <= 2 && r.syllabus === "local");
     const head =
       '<button class="icon-btn modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>' +
       '<h2 class="' + siClass(r.title).trim() + '">' + esc(r.title) + "</h2>" +
